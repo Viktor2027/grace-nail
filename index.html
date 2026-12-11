@@ -252,7 +252,56 @@ footer{background:#1c1819;color:#9b8f89;padding:34px 20px 120px;text-align:cente
 footer a{color:#c9b8ae;text-decoration:none;}
 .footer-mark{width:44px;height:44px;margin:0 auto 10px;display:block;opacity:.9;}
 .seo-line{font-size:11px;color:#6b615c;line-height:1.9;max-width:720px;margin:10px auto 0;opacity:.75;}
-.sticky{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(135deg,var(--wine),var(--wine2));border-top:2px solid #d4af37;box-shadow:0 -8px 32px rgba(212,175,55,.45);padding:10px 14px;display:flex;justify-content:center;align-items:center;gap:12px;z-index:9999;}
+
+/* =========================================
+   ВЕРХНЯЯ И НИЖНЯЯ ПАНЕЛИ (СВЕТЛЫЕ УЧАСТКИ)
+   ========================================= */
+
+.top-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background-color: #7a1a32; /* Более светлый запасной цвет */
+  background-image: url('gradient-promo.jpeg'); 
+  background-size: cover;
+  background-position: left top; /* Берем левый верхний (обычно самый светлый) угол */
+  border-bottom: 1px solid rgba(212,175,55,0.3); 
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  z-index: 9998;
+  filter: brightness(1.15); /* Немного осветляем картинку */
+}
+
+.sticky {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background-color: #7a1a32; 
+  background-image: url('gradient-promo.jpeg'); 
+  background-size: cover;
+  background-position: left center; /* Берем левую середину (светлее, чем низ) */
+  border-top: 1px solid rgba(212,175,55,0.3); 
+  box-shadow: 0 -8px 32px rgba(0,0,0,0.2);
+  padding: 10px 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  z-index: 9999;
+  filter: brightness(1.15); /* Немного осветляем картинку */
+}
+
+/* =========================================
+   РАЗДЕЛ АКЦИЙ (ВАШ ГРАДИЕНТ)
+   ========================================= */
+.promo-section {
+  background-color: #4a151e; 
+  background-image: url('gradient-promo.jpeg');
+  background-size: cover;
+  background-position: center;
+  padding: 100px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Стили для иконок в липких панелях */
 .sticky-ico{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .18s;flex-shrink:0;}
 .sticky-ico:hover{transform:translateY(-3px) scale(1.06);}
 .sticky-ico.wa{background:linear-gradient(135deg,#2fd672,#1fb959);box-shadow:0 6px 18px rgba(37,211,102,.4);}
@@ -268,138 +317,65 @@ footer a{color:#c9b8ae;text-decoration:none;}
 @media(max-width:560px){section{padding:52px 0;}.call-btn{padding:13px 20px;font-size:14px;}.sticky{gap:8px;padding:9px 10px;}.sticky-ico{width:44px;height:44px;}.sticky-ico svg{width:24px;height:24px;}.call-gold{padding:15px 28px;font-size:16px;}}
 
 /* СТИЛИ ДЛЯ ЛАЙТБОКСА */
-.lightbox {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(20, 16, 17, 0.95);
-  z-index: 100000;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-}
-.lightbox.active {
-  display: flex;
-  opacity: 1;
-}
-.lightbox img {
-  max-width: 92vw;
-  max-height: 92vh;
-  object-fit: contain;
-  border-radius: 12px;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-  transform: scale(0.95);
-  transition: transform 0.3s ease;
-}
-.lightbox.active img {
-  transform: scale(1);
-}
-.lightbox .close-btn {
-  position: absolute;
-  top: 20px;
-  right: 30px;
-  color: #fff;
-  font-size: 44px;
-  font-family: Arial, sans-serif;
-  cursor: pointer;
-  line-height: 1;
-  transition: color 0.2s;
-  user-select: none;
-}
-.lightbox .close-btn:hover {
-  color: var(--rose);
-}
-@media(max-width: 560px) {
-  .lightbox .close-btn { top: 10px; right: 15px; font-size: 36px; }
-}
+.lightbox { display: none; position: fixed; inset: 0; background: rgba(20, 16, 17, 0.95); z-index: 100000; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+.lightbox.active { display: flex; opacity: 1; }
+.lightbox img { max-width: 92vw; max-height: 92vh; object-fit: contain; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); transform: scale(0.95); transition: transform 0.3s ease; }
+.lightbox.active img { transform: scale(1); }
+.lightbox .close-btn { position: absolute; top: 20px; right: 30px; color: #fff; font-size: 44px; font-family: Arial, sans-serif; cursor: pointer; line-height: 1; transition: color 0.2s; user-select: none; }
+.lightbox .close-btn:hover { color: var(--rose); }
+@media(max-width: 560px) { .lightbox .close-btn { top: 10px; right: 15px; font-size: 36px; } }
 
-/* ВЕРХНЕЕ МЕНЮ НАВИГАЦИИ */
-.top-nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  background: linear-gradient(135deg, var(--wine), var(--wine2));
-  border-bottom: 2px solid #d4af37;
-  box-shadow: 0 4px 20px rgba(122,26,50,.3);
-  z-index: 9998;
-}
-
-.top-nav-scroll {
-  display: flex;
-  overflow-x: auto;
-  white-space: nowrap;
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 0 10px;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-
-.top-nav-scroll::-webkit-scrollbar {
-  display: none;
-}
-
-.top-nav-scroll a {
-  color: #f5ead9;
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 16px 18px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  transition: color 0.2s, background 0.2s;
-  display: inline-block;
-}
-
-.top-nav-scroll a:hover {
-  color: #e8c87e;
-  background: rgba(255,255,255,0.05);
-}
-
-/* ПК версия - центрируем ссылки */
-@media(min-width: 800px) {
-  .top-nav-scroll {
-    justify-content: center;
-  }
-}
-
-/* Корректировка отступов, чтобы меню не перекрывало контент */
-body {
-  padding-top: 47px;
-}
-
-/* Обновляем отступ для якорей, чтобы заголовки не уходили под меню */
-section {
-  scroll-margin-top: 60px !important; 
-}
-
-/* МОБИЛЬНАЯ ВЕРСИЯ: меню в 2 ряда — 4 пункта + 3 пункта */
+.top-nav-scroll { display: flex; overflow-x: auto; white-space: nowrap; max-width: 1080px; margin: 0 auto; padding: 0 10px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.top-nav-scroll::-webkit-scrollbar { display: none; }
+.top-nav-scroll a { color: #f5ead9; text-decoration: none; font-size: 12px; font-weight: 700; padding: 16px 18px; text-transform: uppercase; letter-spacing: 1px; transition: color 0.2s, background 0.2s; display: inline-block; }
+.top-nav-scroll a:hover { color: #e8c87e; background: rgba(255,255,255,0.05); }
+@media(min-width: 800px) { .top-nav-scroll { justify-content: center; } }
+body { padding-top: 47px; }
+section { scroll-margin-top: 60px !important; }
 @media(max-width: 799px) {
-  .top-nav-scroll {
-    flex-wrap: wrap;
-    overflow-x: visible;
-    white-space: normal;
-    justify-content: center;
-    padding: 0;
-  }
-  .top-nav-scroll a {
-    flex: 0 0 25%;
-    text-align: center;
-    font-size: 11px;
-    padding: 11px 3px;
-    letter-spacing: 0.5px;
-    white-space: normal;
-    border-right: none;
-  }
-  body {
-    padding-top: 84px;
-  }
-  section {
-    scroll-margin-top: 92px !important;
-  }
+  .top-nav-scroll { flex-wrap: wrap; overflow-x: visible; white-space: normal; justify-content: center; padding: 0; }
+  .top-nav-scroll a { flex: 0 0 25%; text-align: center; font-size: 11px; padding: 11px 3px; letter-spacing: 0.5px; white-space: normal; border-right: none; }
+  body { padding-top: 84px; }
+  section { scroll-margin-top: 92px !important; }
 }
+.nav-promo { color: #e8c87e !important; border: 1px solid #d4af37; border-radius: 4px; margin: 6px 4px; padding: 10px 15px !important; animation: blinkGold 1.5s infinite alternate; box-shadow: 0 0 5px rgba(212,175,55,0.3); }
+@keyframes blinkGold { 0% { box-shadow: 0 0 5px rgba(212,175,55,0.2); background: rgba(212,175,55,0.05); } 100% { box-shadow: 0 0 20px rgba(212,175,55,0.8), inset 0 0 10px rgba(212,175,55,0.3); background: rgba(212,175,55,0.15); } }
+@media(max-width: 799px) { .nav-promo { margin: 2px 2px; padding: 9px 2px !important; } }
+
+.promo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 60px; position: relative; z-index: 3; }
+.promo-card { background: rgba(255, 252, 248, 0.95); backdrop-filter: blur(5px); border-radius: 12px; padding: 35px 30px; position: relative; border: 1px solid #d4af37; box-shadow: 0 20px 40px rgba(0,0,0,0.1), inset 0 0 0 4px #fffcf8, inset 0 0 0 5px rgba(212,175,55,0.3); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s; display: flex; flex-direction: column; }
+.promo-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 30px 60px rgba(0,0,0,0.15), inset 0 0 0 4px #fffcf8, inset 0 0 0 5px rgba(212,175,55,0.6), 0 0 30px rgba(212,175,55,0.2); }
+.promo-badge { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #f5dfa8 0%, #d4af37 50%, #a8791f 100%); color: #2b0811; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 700; width: 70px; height: 70px; border-radius: 50%; position: absolute; top: -25px; right: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.3), inset 0 2px 5px rgba(255,255,255,0.5); border: 2px dashed rgba(43, 8, 17, 0.3); transform: rotate(10deg); }
+.promo-card h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; color: #2b0811; margin-bottom: 15px; line-height: 1.2; padding-right: 50px; }
+.promo-card p { color: #5a4a42; font-size: 15px; margin-bottom: 20px; flex-grow: 1; line-height: 1.6; }
+.promo-terms { font-size: 12.5px; color: #7a6b62; background: rgba(212,175,55,0.08); padding: 15px; border-radius: 8px; border-left: 3px solid #d4af37; line-height: 1.5; margin-bottom: 20px; }
+.promo-terms b { color: #9b2242; font-weight: 700; }
+.promo-btn { display: block; width: 100%; text-align: center; background: #2b0811; color: #e8c87e; border: 1px solid #d4af37; padding: 14px 20px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; text-transform: uppercase; transition: all 0.3s; margin-top: auto; cursor: pointer; }
+.promo-btn:hover { background: #d4af37; color: #2b0811; box-shadow: 0 5px 15px rgba(212,175,55,0.4); }
+.lucky-letter-trigger { grid-column: 1 / -1; background: #2b0811; border: 2px solid #d4af37; border-radius: 12px; padding: 25px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: all 0.3s; box-shadow: 0 15px 30px rgba(43, 8, 17, 0.3); }
+.lucky-letter-trigger:hover { transform: translateY(-5px); box-shadow: 0 25px 40px rgba(43, 8, 17, 0.4), 0 0 20px rgba(212,175,55,0.4); background: #3b0611; }
+@media(max-width: 768px) { .lucky-letter-trigger { flex-direction: column; text-align: center; gap: 15px; } }
+.lucky-trigger-text h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; color: #e8c87e; margin-bottom: 5px; }
+.lucky-trigger-text p { color: #d4c3b6; font-size: 14px; margin: 0; }
+.lucky-trigger-btn { background: #d4af37; color: #2b0811; padding: 12px 25px; border-radius: 30px; font-weight: 800; font-size: 14px; text-transform: uppercase; white-space: nowrap; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+
+.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(20, 16, 17, 0.85); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); z-index: 100000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; padding: 20px; }
+.modal-overlay.active { opacity: 1; visibility: visible; }
+.modal-content { background: var(--cream); width: 100%; max-width: 550px; border-radius: 20px; padding: 40px; position: relative; border: 2px solid var(--gold); box-shadow: 0 30px 60px rgba(0,0,0,0.5); transform: translateY(20px); transition: transform 0.3s; max-height: 90vh; overflow-y: auto; }
+.modal-overlay.active .modal-content { transform: translateY(0); }
+.modal-close { position: absolute; top: 15px; right: 20px; font-size: 30px; color: var(--wine); cursor: pointer; background: none; border: none; line-height: 1; transition: color 0.2s; }
+.modal-close:hover { color: var(--rose); }
+.modal-header { text-align: center; margin-bottom: 25px; }
+.modal-header h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; color: var(--wine); margin-bottom: 10px; }
+.modal-header p { color: var(--mocha); font-size: 15px; }
+.modal-header .highlight { display: inline-block; background: var(--wine); color: var(--gold); padding: 4px 15px; border-radius: 20px; font-weight: 700; font-size: 14px; margin-bottom: 10px; }
+.lucky-form { display: flex; flex-direction: column; gap: 15px; }
+.lucky-form label { font-size: 13px; font-weight: 700; color: var(--wine); margin-bottom: -8px; }
+.lucky-form input, .lucky-form select, .lucky-form textarea { width: 100%; padding: 14px 15px; border: 1px solid #ddcec0; border-radius: 8px; font-family: 'Manrope', sans-serif; font-size: 15px; background: #fff; transition: border-color 0.2s, box-shadow 0.2s; }
+.lucky-form input:focus, .lucky-form select:focus, .lucky-form textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(185,151,103,0.2); }
+.lucky-form button { background: linear-gradient(135deg, #2fd672, #1fb959); color: #fff; border: none; padding: 16px; border-radius: 8px; font-weight: 800; font-size: 16px; cursor: pointer; margin-top: 10px; box-shadow: 0 8px 20px rgba(37,211,102,0.4); transition: transform 0.2s, box-shadow 0.2s; }
+.lucky-form button:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(37,211,102,0.5); }
+.form-disclaimer { font-size: 12px; color: #9b8d82; text-align: center; line-height: 1.5; margin-top: 10px; }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -414,6 +390,7 @@ section {
     <a href="#geo">Калькулятор</a>
     <a href="#find">Как найти</a>
     <a href="#faq">Вопросы</a>
+    <a href="#promo" class="nav-promo">Акции 🎁</a>
   </div>
 </nav>
 
@@ -469,10 +446,10 @@ section {
     <div class="about-viewport">
      <div class="about-slider-track" id="aboutSliderTrack">
       <div class="about-slide">
-        <img src="master-1.jpg" width="380" height="475" loading="lazy" alt="1. Мастер 1 Мастер Grace Nail Раиса делает маникюр в кабинете в районе Лефортово на Авиамоторной">
+        <img src="master-1.JPG" width="380" height="475" loading="lazy" alt="1. Мастер 1 Мастер Grace Nail Раиса делает маникюр в кабинете в районе Лефортово на Авиамоторной">
       </div>
       <div class="about-slide">
-        <img src="master-2.jpg" width="380" height="475" loading="lazy" alt="2. Мастер 2 Мастер Grace Nail Раиса получила диплом о повышении квалификации по маникюру и покрытию амбрэ crazy lac">
+        <img src="master-2.JPG" width="380" height="475" loading="lazy" alt="2. Мастер 2 Мастер Grace Nail Раиса получила диплом о повышении квалификации по маникюру и покрытию амбрэ crazy lac">
       </div>
      </div>
     </div>
@@ -659,6 +636,97 @@ section {
  </div>
 </section>
 
+<!-- РАЗДЕЛ С АКЦИЯМИ -->
+<section id="promo" class="promo-section">
+  <div class="wrap reveal">
+    <span class="eyebrow" style="color:var(--gold); font-weight:800; text-shadow: 0 1px 3px rgba(0,0,0,0.6);">специальные предложения</span>
+    <h2 style="color:#fff; font-size: clamp(32px, 5vw, 46px); text-shadow: 0 2px 5px rgba(0,0,0,0.6);">Подарки для вашей красоты</h2>
+    <p class="sub" style="color:#f3ece4; text-shadow: 0 1px 3px rgba(0,0,0,0.6);">Выбирайте свою акцию и записывайтесь на визит. Условия простые!</p>
+    
+    <div class="promo-grid">
+      <!-- Акция 1 -->
+      <div class="promo-card">
+        <span class="promo-badge">-15%</span>
+        <h3>Хватит! Я на море! 🌊</h3>
+        <p>Собираетесь в отпуск? Отправляйтесь отдыхать во всеоружии! Получите скидку на комплекс «Маникюр + покрытие» и «Педикюр + покрытие».</p>
+        <div class="promo-terms">
+          * Покажите путевку или билеты мастеру. <b>Важно:</b> обязательно предупредите о своем отпуске <u>при записи</u>, чтобы мы успели подготовить для вас особый уход!
+        </div>
+        <a class="promo-btn" href="https://wa.me/79782463262?text=Здравствуйте!%20Хочу%20записаться%20по%20акции%20'Я%20на%20море'" target="_blank">Записаться на море 🌴</a>
+      </div>
+
+      <!-- Акция 2 -->
+      <div class="promo-card">
+        <span class="promo-badge">-10%</span>
+        <h3>Отзыв с фото = Скидка ⭐</h3>
+        <p>Поделитесь красотой! Оставьте отзыв с прикрепленным фото вашего маникюра на Яндекс Картах, Авито и 2ГИС и получите скидку на следующий визит.</p>
+        <div class="promo-terms">
+          * Действует для новых клиентов. Пришлите скриншоты отзывов в WhatsApp или Telegram. <b>Важно:</b> скидка подтверждается мастером <u>при записи</u> на следующий визит до его начала.
+        </div>
+        <a class="promo-btn" href="https://wa.me/79782463262?text=Здравствуйте!%20Хочу%20записаться%20по%20акции%20'Отзыв%20с%20фото'" target="_blank">Записаться со скидкой ⭐</a>
+      </div>
+
+      <!-- Акция 3 -->
+      <div class="promo-card">
+        <span class="promo-badge">-10%</span>
+        <h3>Приведи подругу 👯‍♀️</h3>
+        <p>Красота любит компанию! Запишитесь сами (чек от 2900 ₽) и приведите подругу. Она получит скидку на свой первый визит.</p>
+        <div class="promo-terms">
+          * Скидка для подруги действует при ее записи на сумму <u>от 2900 ₽</u>. Обязательно уточните у мастера <u>при записи</u>, что вы пришли по рекомендации!
+        </div>
+        <a class="promo-btn" href="https://wa.me/79782463262?text=Здравствуйте!%20Хочу%20записаться%20по%20акции%20'Приведи%20подругу'" target="_blank">Записаться с подругой 💅</a>
+      </div>
+
+      <!-- Кнопка вызова модального окна "Счастливое письмо" -->
+      <div class="lucky-letter-trigger" id="openLuckyModal">
+        <div class="lucky-trigger-text">
+          <h3>Счастливое письмо ✉️</h3>
+          <p>Напишите Раисе свои пожелания и узнайте, может ли она сделать вам скидку до 15%!</p>
+        </div>
+        <div class="lucky-trigger-btn">Написать письмо</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- МОДАЛЬНОЕ ОКНО (СЧАСТЛИВОЕ ПИСЬМО) -->
+<div class="modal-overlay" id="luckyModal">
+  <div class="modal-content">
+    <button class="modal-close" id="closeLuckyModal" aria-label="Закрыть">&times;</button>
+    
+    <div class="modal-header">
+      <span class="highlight">Скидка до 15%</span>
+      <h3>Счастливое письмо</h3>
+      <p>Заполните форму, и Раиса свяжется с вами. Если у нее будет подходящее «окно» в расписании и отличное настроение, она запишет вас со скидкой!</p>
+    </div>
+    
+    <form class="lucky-form" id="luckyForm">
+      <label for="luckyName">Ваше имя</label>
+      <input type="text" id="luckyName" placeholder="Как к вам обращаться?" required>
+      
+      <label for="luckyService">Желаемая услуга</label>
+      <select id="luckyService" required>
+        <option value="">Выберите услугу...</option>
+        <option value="Маникюр + покрытие">Маникюр + покрытие</option>
+        <option value="Педикюр + покрытие">Педикюр + покрытие</option>
+        <option value="Комплекс (Маникюр + Педикюр)">Комплекс (Маникюр + Педикюр)</option>
+        <option value="Наращивание ногтей">Наращивание ногтей</option>
+        <option value="Дизайн / Френч">Дизайн / Френч</option>
+      </select>
+
+      <label for="luckyTime">Желаемая дата и время</label>
+      <input type="text" id="luckyTime" placeholder="Например: В эту субботу после 15:00" required>
+
+      <label for="luckyComment">Комментарий (необязательно)</label>
+      <textarea id="luckyComment" rows="2" placeholder="Любые пожелания..."></textarea>
+
+      <button type="submit">Отправить письмо Раисе ✉️</button>
+      <p class="form-disclaimer">✨ Вероятность получения скидки есть всегда, но она не 100%. Всё зависит от загруженности расписания и настроения мастера. Раиса свяжется с вами лично!</p>
+    </form>
+  </div>
+</div>
+
 <section class="final">
  <div class="wrap reveal">
   <span class="eyebrow" style="color:#d9bd93;">запись</span>
@@ -741,7 +809,7 @@ section {
  if(!vp||!track||!prev||!next)return;
 
  var N = DATA.length;
- var CLONES = 5; // 5 клонов достаточно для любого монитора
+ var CLONES = 5;
 
  function make(item) {
    var el = document.createElement('div');
@@ -750,7 +818,6 @@ section {
    return el;
  }
 
- // Сборка: Клоны + Реальные + Клоны
  for (var i = N - CLONES; i < N; i++) track.appendChild(make(DATA[i]));
  for (var i = 0; i < N; i++) track.appendChild(make(DATA[i]));
  for (var i = 0; i < CLONES; i++) track.appendChild(make(DATA[i]));
@@ -759,7 +826,6 @@ section {
    return track.children[0].getBoundingClientRect().width;
  }
 
- // Стартовая позиция
  function setInitialPos() {
    var step = getStep();
    vp.style.scrollSnapType = 'none';
@@ -770,7 +836,6 @@ section {
  setTimeout(setInitialPos, 100);
  window.addEventListener('resize', function() { setTimeout(setInitialPos, 50); });
 
- // Кнопки
  next.addEventListener('click', function() {
    var currentIndex = Math.round(vp.scrollLeft / getStep());
    var target = track.children[currentIndex + 1];
@@ -783,7 +848,6 @@ section {
    if (target) vp.scrollTo({ left: target.offsetLeft, behavior: 'smooth' });
  });
 
- // Бесшовность
  var scrollTimeout;
  vp.addEventListener('scroll', function() {
    clearTimeout(scrollTimeout);
@@ -803,7 +867,6 @@ section {
    }, 150);
  }, {passive: true});
 
- // Лайтбокс
  var touchStartX = 0, touchStartY = 0;
  vp.addEventListener('touchstart', function(e) {
    touchStartX = e.touches[0].clientX;
@@ -896,6 +959,7 @@ function calc(k){
  box.className='geo-result show';
  box.style.display='block';
 }
+
 document.addEventListener('DOMContentLoaded',function(){
  var sel=document.getElementById('from');
  if(sel){
@@ -909,6 +973,39 @@ document.addEventListener('DOMContentLoaded',function(){
   for(var i=0;i<els.length;i++){io.observe(els[i]);}
  }else{
   for(var j=0;j<els.length;j++){els[j].classList.add('in');}
+ }
+
+ // ЛОГИКА МОДАЛЬНОГО ОКНА (СЧАСТЛИВОЕ ПИСЬМО)
+ var modal = document.getElementById('luckyModal');
+ var btnOpen = document.getElementById('openLuckyModal');
+ var btnClose = document.getElementById('closeLuckyModal');
+
+ if (btnOpen && modal && btnClose) {
+   btnOpen.addEventListener('click', function() {
+     modal.classList.add('active');
+     document.body.style.overflow = 'hidden'; // Блокируем скролл страницы
+   });
+
+   btnClose.addEventListener('click', function() {
+     modal.classList.remove('active');
+     document.body.style.overflow = '';
+   });
+
+   // Закрытие по клику вне окна
+   modal.addEventListener('click', function(e) {
+     if (e.target === modal) {
+       modal.classList.remove('active');
+       document.body.style.overflow = '';
+     }
+   });
+
+   // Закрытие по Esc
+   document.addEventListener('keydown', function(e) {
+     if (e.key === 'Escape' && modal.classList.contains('active')) {
+       modal.classList.remove('active');
+       document.body.style.overflow = '';
+     }
+   });
  }
 });
 </script>
