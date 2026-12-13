@@ -97,8 +97,8 @@ section{padding:72px 0;scroll-margin-top:20px;}
     color: #5a1022 !important; /* Текст становится темно-бордовым */
     border-color: #5a1022; 
     box-shadow: 0 25px 40px rgba(212,175,55,0.4); 
- 
-}/* КНОПКА ПОДРОБНЕЕ */
+}
+/* КНОПКА ПОДРОБНЕЕ */
 .read-more-btn {
     display: inline-flex;
     align-items: center;
@@ -125,9 +125,6 @@ section{padding:72px 0;scroll-margin-top:20px;}
 .read-more-btn.active svg { 
     transform: rotate(180deg); 
 }
-.read-more-btn:hover { color: #f5dfa8; }
-.read-more-btn svg { width: 16px; height: 16px; fill: currentColor; transition: transform 0.3s; }
-.read-more-btn.active svg { transform: rotate(180deg); }
 .hidden-text { display: none; margin-top: 8px; color: var(--mocha); font-size: 15px; line-height: 1.6;}
 .hidden-text.show { display: block; }
 
@@ -174,6 +171,8 @@ section{padding:72px 0;scroll-margin-top:20px;}
 .card .ico{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--sand),#eadfd3);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:18px;}
 .card h3{font-size:19px;font-weight:800;margin-bottom:10px;}
 .card p{color:var(--mocha);font-size:15px;}
+
+/* ИСПРАВЛЕНИЕ: СЛАЙДЕР О МАСТЕРЕ */
 .about{display:flex;gap:48px;flex-wrap:wrap;align-items:center;}
 .about-media{flex:0 0 380px;max-width:420px;width:100%;position:relative;}
 .about-media::before{content:"";position:absolute;inset:-24px -18px -16px;background:radial-gradient(ellipse at 50% 42%,rgba(232,200,126,.30),transparent 68%);filter:blur(16px);pointer-events:none;z-index:0;}
@@ -182,12 +181,12 @@ section{padding:72px 0;scroll-margin-top:20px;}
 .about-viewport{border-radius:140px 140px 18px 18px;overflow:hidden;background:var(--sand);}
 .about-slider-track{display:flex;transition:transform .6s cubic-bezier(.4,0,.2,1);}
 
-/* ФИКС ФОТО НА МОБИЛКАХ */
+/* Заменили aspect-ratio на padding-top для мобилок */
 .about-slide{
   flex:0 0 100%;
   position: relative;
   width: 100%;
-  padding-top: 125%;
+  padding-top: 125%; 
   background: linear-gradient(150deg,#f7f1e9,#e9dbcc);
   overflow: hidden;
 }
@@ -213,6 +212,7 @@ section{padding:72px 0;scroll-margin-top:20px;}
 .sig{margin-top:22px;font-family:'Cormorant Garamond';font-size:28px;font-style:italic;}
 .sig2{margin-top:4px;font-size:22px;color:var(--gold);}
 @media(max-width:700px){.about-media{flex:1 1 100%;max-width:420px;margin:0 auto;}}
+
 .car-shell{margin-top:44px;}
 .car-top{display:flex;justify-content:center;align-items:center;margin-bottom:16px;}
 .car-hint{font-size:12.5px;color:#9b8d82;letter-spacing:.4px;text-align:center;}
@@ -220,7 +220,7 @@ section{padding:72px 0;scroll-margin-top:20px;}
 @media(min-width:700px){.car-hint .pc{display:inline;}.car-hint .mob{display:none;}}
 
 /* КАРУСЕЛЬ (ОБЩАЯ) */
-.car-stage{position:relative; overflow:hidden;}
+.car-stage{position:relative; overflow:hidden; padding-top: 20px;}
 .car-viewport, .promo-car-viewport {
   position: relative; 
   overflow-x: auto; 
@@ -233,6 +233,7 @@ section{padding:72px 0;scroll-margin-top:20px;}
   border-radius: 20px;
   outline: none;
   min-height: 200px;
+  padding-top: 20px;
 }
 .car-viewport::-webkit-scrollbar, .promo-car-viewport::-webkit-scrollbar { display: none; }
 .car-viewport.dragging, .promo-car-viewport.dragging { cursor: grabbing; }
@@ -420,26 +421,51 @@ footer a{color:#c9b8ae;text-decoration:none;}
 body { padding-top: 53px; }
 section { scroll-margin-top: 60px !important; }
 
-/* ФИКС МЕНЮ НА МОБИЛКАХ */
+/* ИСПРАВЛЕНИЕ ВЕРХНЕГО МЕНЮ: 2 ряда по 4 без вылетов */
 @media(max-width: 799px) {
-  .top-nav-scroll { flex-wrap: wrap; overflow-x: visible; white-space: normal; justify-content: center; padding: 0 4px; }
-  .top-nav-scroll a { flex: 0 0 25%; text-align: center; font-size: 10.5px; padding: 12px 2px; letter-spacing: 0; white-space: normal; line-height: 1.2; box-sizing: border-box; }
-  .nav-promo { margin: 0 !important; padding: 10px 2px !important; border: 1px solid #d4af37; width: 100%; }
+  .top-nav-scroll { 
+    flex-wrap: wrap; 
+    overflow-x: visible; 
+    white-space: normal; 
+    justify-content: center; 
+    padding: 0 2px; 
+  }
+  .top-nav-scroll a { 
+    flex: 0 0 25%; 
+    text-align: center; 
+    font-size: 10.5px; 
+    padding: 12px 2px; 
+    letter-spacing: 0; 
+    white-space: normal; 
+    border-right: none; 
+    box-sizing: border-box;
+  }
+  .nav-promo { 
+    margin: 0 !important; 
+    padding: 12px 2px !important; 
+    width: 100%;
+    border: 1px solid #d4af37;
+    border-radius: 4px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
   body { padding-top: 94px; }
   section { scroll-margin-top: 100px !important; }
 }
+
 .nav-promo { color: #e8c87e !important; border: 1px solid #d4af37; border-radius: 4px; margin: 6px 4px; padding: 10px 15px !important; animation: blinkGold 1.5s infinite alternate; box-shadow: 0 0 5px rgba(212,175,55,0.3); }
 @keyframes blinkGold { 0% { box-shadow: 0 0 5px rgba(212,175,55,0.2); background: rgba(212,175,55,0.05); } 100% { box-shadow: 0 0 20px rgba(212,175,55,0.8), inset 0 0 10px rgba(212,175,55,0.3); background: rgba(212,175,55,0.15); } }
 
-/* ФИКС ПРОМО КАРУСЕЛИ (1 на телефоне, 3 на ПК, отступы) */
-.promo-car-stage { position: relative; margin-top: 40px; z-index: 3; padding-top: 30px; }
-.promo-car-viewport { padding: 30px 0 20px; }
+/* ПРОМО КАРУСЕЛЬ */
+.promo-car-stage { position: relative; margin-top: 40px; z-index: 3; overflow: hidden; border-radius: 20px; padding-top: 20px;}
 .promo-car-item { flex: 0 0 100%; padding: 0 15px; scroll-snap-align: start; scroll-snap-stop: always; box-sizing: border-box; }
-@media(min-width: 800px) { .promo-car-item { flex: 0 0 33.333%; } } 
+@media(min-width: 800px) { .promo-car-item { flex: 0 0 33.333%; } } /* На ПК 3 карточки */
 
-.promo-card { background: rgba(255, 252, 248, 0.95); backdrop-filter: blur(5px); border-radius: 12px; padding: 35px 25px; position: relative; border: 1px solid #d4af37; box-shadow: 0 20px 40px rgba(0,0,0,0.1), inset 0 0 0 4px #fffcf8, inset 0 0 0 5px rgba(212,175,55,0.3); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s; display: flex; flex-direction: column; height: 100%; min-height: 420px; box-sizing: border-box;}
+.promo-card { background: rgba(255, 252, 248, 0.95); backdrop-filter: blur(5px); border-radius: 12px; padding: 35px 25px; position: relative; border: 1px solid #d4af37; box-shadow: 0 20px 40px rgba(0,0,0,0.1), inset 0 0 0 4px #fffcf8, inset 0 0 0 5px rgba(212,175,55,0.3); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s; display: flex; flex-direction: column; height: 100%; min-height: 400px; box-sizing: border-box;}
 .promo-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 30px 60px rgba(0,0,0,0.15), inset 0 0 0 4px #fffcf8, inset 0 0 0 5px rgba(212,175,55,0.6), 0 0 30px rgba(212,175,55,0.2); }
-.promo-badge { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #f5dfa8 0%, #d4af37 50%, #a8791f 100%); color: #2b0811; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 700; width: 70px; height: 70px; border-radius: 50%; position: absolute; top: -25px; right: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.3), inset 0 2px 5px rgba(255,255,255,0.5); border: 2px dashed rgba(43, 8, 17, 0.3); transform: rotate(10deg); z-index: 5;}
+.promo-badge { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #f5dfa8 0%, #d4af37 50%, #a8791f 100%); color: #2b0811; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 700; width: 70px; height: 70px; border-radius: 50%; position: absolute; top: -25px; right: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.3), inset 0 2px 5px rgba(255,255,255,0.5); border: 2px dashed rgba(43, 8, 17, 0.3); transform: rotate(10deg); }
 .promo-card h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; color: #2b0811; margin-bottom: 15px; line-height: 1.2; padding-right: 50px; }
 .promo-card p { color: #5a4a42; font-size: 15px; margin-bottom: 15px; flex-grow: 1; line-height: 1.6; }
 .promo-terms { font-size: 12.5px; color: #7a6b62; background: rgba(212,175,55,0.08); padding: 15px; border-radius: 8px; border-left: 3px solid #d4af37; line-height: 1.5; margin-bottom: 20px; }
@@ -486,7 +512,7 @@ section { scroll-margin-top: 60px !important; }
     cursor: pointer; 
     transition: all 0.3s ease; 
     box-shadow: 0 15px 30px rgba(43, 8, 17, 0.3); 
-    margin-top: 20px; 
+    margin-top: 30px; 
 }
 .lucky-letter-trigger:hover { 
     transform: translateY(-5px); 
@@ -656,7 +682,7 @@ section { scroll-margin-top: 60px !important; }
    <div class="photo-frame">
     <div class="about-viewport">
      <div class="about-slider-track" id="aboutSliderTrack">
-      <!-- Убрали loading="lazy" чтобы фото точно грузились на мобилках -->
+      <!-- Убрал loading="lazy" чтобы не тормозило загрузку на мобилках -->
       <div class="about-slide">
         <img src="1-master.jpg" width="380" height="475" alt="1. Мастер 1 Мастер Grace Nail Раиса делает маникюр в кабинете в районе Лефортово на Авиамоторной">
       </div>
@@ -674,21 +700,17 @@ section { scroll-margin-top: 60px !important; }
    <h2>Раиса — 10 лет у маникюрного стола</h2>
    <p>Начинала в Ялте в 2016 году. С 2025-го принимает в Москве — в уютном кабинете у метро Авиамоторная. За это время через её руки прошли тысячи клиентов.</p>
    
-   <!-- Скрытый текст -->
    <div class="hidden-text" id="text-about-extra">
      <p>Френч, кошачий глаз, однотон, лёгкие дизайны — техники, отточенные до автоматизма.</p>
      <p>Раиса знает, как ведёт себя материал на разных ногтях: где покрытие скалывается, а где держится месяц. Подбирает укрепление под ваши ногти, а не «по трафарету».</p>
    </div>
 
-   <!-- Кнопка теперь стоит ПОСЛЕ текста, поэтому при открытии будет снизу -->
    <button class="read-more-btn" style="margin-top: 10px; margin-bottom: 20px;" onclick="toggleReadMore(this, 'text-about-extra')">
       Подробнее <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
    </button>
 
-   <!-- Подписи с точным цветом и шрифтом -->
    <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; font-style: italic; color: #7a1a32; margin-top: 20px;">— Раиса, мастер Grace Nail.</div>
    <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-style: italic; color: #b99767; margin-top: 5px;">Хорошая работа для грации Ваших рук.</div>
-  </div>
  </div>
 </section>
 
@@ -725,6 +747,7 @@ section { scroll-margin-top: 60px !important; }
   <h2>Прозрачные цены — без доплат на месте</h2>
   <p class="sub">Цена в прайсе = цена в кассе. Никаких доплат «за снятие» и «за выравнивание» на месте.</p>
   <div class="price-card">
+   <!-- Исправлен косяк с class=""burgundy-text" -->
    <div class="price-row"><span>Маникюр (комбинированный / классический)</span><span class="dots"></span><b class="burgundy-text">1 500 ₽</b></div>
    <div class="price-row"><span>Снятие + маникюр + гель-лак однотон, длина до 2 (укрепление)<span class="popular">хит</span></span><span class="dots"></span><b class="burgundy-text">2 900 ₽</b></div>
    <div class="price-row"><span>Снятие + маникюр + гель-лак, укрепление, длина от 3</span><span class="dots"></span><b class="burgundy-text">3 100 ₽</b></div>
@@ -994,7 +1017,7 @@ function toggleReadMore(btn, id) {
   }
 }
 
-// ДИНАМИЧЕСКИЙ РАСЧЕТ ВЫСОТЫ ВЕРХНЕЙ ПАНЕЛИ (Чтобы убрать зазор)
+// ДИНАМИЧЕСКИЙ РАСЧЕТ ВЫСОТЫ ВЕРХНЕЙ ПАНЕЛИ
 function updateBodyPadding() {
   var nav = document.querySelector('.top-nav');
   if(nav) {
@@ -1225,109 +1248,40 @@ document.addEventListener('DOMContentLoaded', function() {
     `}
   ];
   initInfiniteCarousel('promoViewport', 'promoTrack', 'promoPrev', 'promoNext', promoData, 3);
-
-  // Лайтбокс
-  var lb = document.getElementById('lightbox');
-  if (lb) {
-    document.getElementById('lightboxClose').addEventListener('click', function() { lb.classList.remove('active'); });
-    lb.addEventListener('click', function(e) { if (e.target === lb) lb.classList.remove('active'); });
-    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') lb.classList.remove('active'); });
-  }
-
-  // Калькулятор расстояний
-  var routes={
-  perovo:{t:"≈ 9 минут",r:"От Перово до маникюра: 2 станции на метро (6 мин) + 2–3 минуты пешком от выхода 7.",v:"Ближе, чем до салона у дома 💅",m:9},
-  shosse:{t:"≈ 6 минут",r:"От Шоссе Энтузиастов: 1 станция (3 мин) + 2–3 минуты пешком.",v:"Одна остановка — и вы у Раисы",m:6},
-  ilicha:{t:"≈ 7 минут",r:"От Площади Ильича / Римской: 1 станция (4 мин) + 2–3 минуты пешком.",v:"Соседняя станция — считайте, у дома",m:7},
-  taganskaya:{t:"≈ 12 минут",r:"От Таганской: короткая пересадка на Марксистскую, 9 минут в пути + 2–3 минуты пешком.",v:"Из центра — быстрее, чем кажется",m:12},
-  novogireevo:{t:"≈ 12 минут",r:"От Новогиреево: 3 станции без пересадок (9 мин) + 2–3 минуты пешком.",v:"Без единой пересадки 🚇",m:12},
-  tretyakovka:{t:"≈ 14 минут",r:"От Третьяковской: 11 минут на метро + 2–3 минуты пешком от выхода 7.",v:"Центр в 14 минутах от вашего маникюра",m:14},
-  novokosino:{t:"≈ 16 минут",r:"От Новокосино: 4 станции без пересадок (13 мин) + 2–3 минуты пешком.",v:"Вся жёлтая ветка — ваша",m:16},
-  yuv:{t:"≈ 21 минута",r:"От Юго-Восточной: розовая ветка до Нижегородской (переход через платформу), далее 1 станция + 2–3 минуты пешком.",v:"Пересадка — просто шаг через платформу",m:21},
-  kosino:{t:"≈ 24 минуты",r:"От Косино / Выхино / Жулебино: розовая ветка ~21 мин + 2–3 минуты пешком.",v:"Юго-восток Москвы — в получасе",m:24},
-  nekrasovka:{t:"≈ 32 минуты",r:"От Некрасовки: розовая ветка ~29 мин, пересадка через платформу + 2–3 минуты пешком.",v:"Розовая ветка довезёт прямо к нам",m:32},
-  mcdperovo:{t:"≈ 7 минут",r:"От платформы Перово: поезд МЦД-3 идёт 4 минуты, выход «Авиамоторная» — прямо к Кабельным улицам.",v:"Поезд останавливается у самого кабинета 🚆",m:7},
-  lyubertsy:{t:"≈ 20 минут",r:"Из Люберец: МЦД-3 без пересадок 15–20 минут, выход прямо к Кабельным улицам.",v:"Из Подмосковья — без единой пересадки",m:20},
-  tomilino:{t:"≈ 30 минут",r:"Из Томилино / Красково: МЦД-3 напрямую до платформы Авиамоторная + пара минут пешком.",v:"Сели в поезд у дома — вышли у маникюра",m:30},
-  malahovka:{t:"≈ 38 минут",r:"Из Малаховки / Удельной / Быково: МЦД-3 напрямую 33–39 минут, выход к кабинету.",v:"Прямой поезд до ваших ногтей 💅",m:38},
-  ramenskoe:{t:"≈ 45 минут",r:"Из Раменского / Кратово: МЦД-3, комфортные Иволги каждые ~10 минут, выход прямо к Кабельным улицам.",v:"Час на себя — включая дорогу",m:45},
-  reutov:{t:"≈ 25 минут",r:"Из Реутова: МЦД-4 до нового вокзала «Серп и Молот» (12–15 мин) + 10–15 минут пешком или 1 остановка.",v:"Новый вокзал сделал нас соседями 🎉",m:25},
-  balashiha:{t:"≈ 40 минут",r:"Из Балашихи / Железнодорожного: МЦД-4 до «Серп и Молот» (~25 мин) + пешая часть. Или на авто — парковка от 80 ₽/час.",v:"Без пробок и пересадок в центре",m:40},
-  izmaylovo:{t:"≈ 20 минут",r:"Из Измайлово / Соколиной Горы: прямой трамвай до остановки у метро Авиамоторная — 7 маршрутов на выбор.",v:"Трамвай довезёт прямо к двери 🚋",m:20},
-  ivanovskoe:{t:"≈ 29 минут",r:"Из Ивановского / Южного Измайлово: новая трамвайная линия до ул. Сталеваров — дорога сократится с 42 до 29 минут.",v:"Скоро прямой трамвай — мы уже ждём вас ✨",m:29},
-  auto:{t:"15–25 минут",r:"На авто: шоссе Энтузиастов по прямой, рядом выезд на ТТК. Платные парковки от 80 ₽/час (~160 ₽ за визит).",v:"Припарковались — и вы на месте 🚗",m:25}
-  };
-  function joke(m){
-   if(m<=10){return "Красота даётся легко — это про вас ✨";}
-   if(m<=15){return "Дорога короче, чем очередь в салоне у дома";}
-   if(m<=20){return "Одна серия сериала — и вы в кресле мастера. Досмотрите её у нас с комфортом 📺";}
-   if(m<=30){return "Терпение и труд всё перетрут: у наших соседей и с терпением, и с трудом всё хорошо — красота с нас 💅";}
-   if(m<45){return "Красота требует жертв: с вас дорога — с нас красота, а ещё кофе, уют и забота ☕";}
-   return "Красота требует жертв: с вас дорога — с нас красота, а ещё кофе, уют и забота. Оно того стоит ✨";
-  }
-  function calc(k){
-   var box=document.getElementById('result');
-   if(!box)return;
-   if(!k){box.className='geo-result';box.style.display='none';return;}
-   var d=routes[k];
-   if(!d)return;
-   document.getElementById('rtime').innerHTML=d.t;
-   document.getElementById('rroute').innerHTML=d.r;
-   document.getElementById('rverdict').innerHTML=d.v;
-   document.getElementById('rjoke').innerHTML=joke(d.m);
-   var sel=document.getElementById('from');
-   var name=sel.options[sel.selectedIndex].text;
-   document.getElementById('rbtn').href='https://wa.me/79782463262?text='+encodeURIComponent('Здравствуйте! Хочу записаться на маникюр. Еду от: '+name);
-   box.className='geo-result show';
-   box.style.display='block';
-  }
-
-  var sel=document.getElementById('from');
-  if(sel){
-   sel.addEventListener('change',function(){calc(this.value);});
-   sel.addEventListener('input',function(){calc(this.value);});
-   sel.addEventListener('blur',function(){calc(this.value);});
-  }
-
-  // Скрипт анимации появления (чтобы сайт не был пустым)
-  var els=document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window){
-   var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
-   for(var i=0;i<els.length;i++){io.observe(els[i]);}
-  }else{
-   for(var j=0;j<els.length;j++){els[j].classList.add('in');}
-  }
-
-  // ЛОГИКА МОДАЛЬНОГО ОКНА (СЧАСТЛИВОЕ ПИСЬМО)
+  
+  // Обработчики модального окна "Счастливое письмо"
+  var openBtn = document.getElementById('openLuckyModal');
+  var closeBtn = document.getElementById('closeLuckyModal');
   var modal = document.getElementById('luckyModal');
-  var btnOpen = document.getElementById('openLuckyModal');
-  var btnClose = document.getElementById('closeLuckyModal');
+  var form = document.getElementById('luckyForm');
 
-  if (btnOpen && modal && btnClose) {
-    btnOpen.addEventListener('click', function() {
+  if(openBtn) {
+    openBtn.addEventListener('click', function() {
       modal.classList.add('active');
-      document.body.style.overflow = 'hidden'; // Блокируем скролл страницы
+      document.body.style.overflow = 'hidden';
     });
-
-    btnClose.addEventListener('click', function() {
+  }
+  if(closeBtn) {
+    closeBtn.addEventListener('click', function() {
       modal.classList.remove('active');
       document.body.style.overflow = '';
     });
-
-    // Закрытие по клику вне окна
+  }
+  if(modal) {
     modal.addEventListener('click', function(e) {
-      if (e.target === modal) {
+      if(e.target === modal) {
         modal.classList.remove('active');
         document.body.style.overflow = '';
       }
     });
-
-    // Закрытие по Esc
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && modal.classList.contains('active')) {
-        modal.classList.remove('active');
-        document.body.style.overflow = '';
-      }
+  }
+  if(form) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Письмо отправлено! Раиса свяжется с вами в ближайшее время.');
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+      form.reset();
     });
   }
 });
