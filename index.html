@@ -584,7 +584,7 @@ section { scroll-margin-top: 60px !important; }
 .modal-header .highlight { display: inline-block; background: var(--wine); color: var(--gold); padding: 4px 15px; border-radius: 20px; font-weight: 700; font-size: 14px; margin-bottom: 10px; }
 .lucky-form { display: flex; flex-direction: column; gap: 15px; }
 .lucky-form label { font-size: 13px; font-weight: 700; color: var(--wine); margin-bottom: -8px; }
-.lucky-form input, .lucky-form select, .lucky-form textarea { width: 100%; padding: 14px 15px; border: 1px solid #ddcec0; border-radius: 8px; font-family: 'Manrope', sans-serif; font-size: 15px; background: #fff; transition: border-color 0.2s, box-shadow 0.2s; }
+.lucky-form input, .lucky-form select, .lucky-form textarea { width: 100%; padding: 14px 15px; border: 1px solid #ddcec0; border-radius: 8px; font-family: 'Manrope', sans-serif; font-size: 16px; background: #fff; transition: border-color 0.2s, box-shadow 0.2s; }
 .lucky-form input:focus, .lucky-form select:focus, .lucky-form textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(185,151,103,0.2); }
 .lucky-form button { background: linear-gradient(135deg, #2fd672, #1fb959); color: #fff; border: none; padding: 16px; border-radius: 8px; font-weight: 800; font-size: 16px; cursor: pointer; margin-top: 10px; box-shadow: 0 8px 20px rgba(37,211,102,0.4); transition: transform 0.2s, box-shadow 0.2s; }
 .lucky-form button:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(37,211,102,0.5); }
@@ -1395,7 +1395,21 @@ document.addEventListener('DOMContentLoaded', function() {
   if (form) {
     form.addEventListener('submit', function(e) {
       e.preventDefault();
-      alert('Письмо отправлено! Раиса свяжется с вами в ближайшее время.');
+
+      var name = (document.getElementById('luckyName').value || '').trim();
+      var service = (document.getElementById('luckyService').value || '').trim();
+      var time = (document.getElementById('luckyTime').value || '').trim();
+      var comment = (document.getElementById('luckyComment').value || '').trim();
+
+      var text = '✉️ Счастливое письмо!\n\n'
+        + 'Имя: ' + name + '\n'
+        + 'Услуга: ' + service + '\n'
+        + 'Дата и время: ' + time
+        + (comment ? '\nКомментарий: ' + comment : '');
+
+      var url = 'https://wa.me/79782463262?text=' + encodeURIComponent(text);
+      window.open(url, '_blank');
+
       if (modal) modal.classList.remove('active');
       document.body.style.overflow = '';
       form.reset();
