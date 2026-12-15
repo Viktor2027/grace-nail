@@ -103,7 +103,7 @@ section{padding:72px 0;scroll-margin-top:20px;}
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: #d4af37; /* Золотой цвет */
+    color: #b99767; /* Золотой цвет */
     font-weight: 700;
     font-size: 14px;
     cursor: pointer;
@@ -114,7 +114,7 @@ section{padding:72px 0;scroll-margin-top:20px;}
     transition: color 0.2s;
 }
 .read-more-btn:hover { 
-    color: #f5dfa8; /* Светло-золотой при наведении */
+    color: #8a6d3b; /* Светло-золотой при наведении */
 }
 .read-more-btn svg { 
     width: 16px; 
@@ -290,7 +290,18 @@ section{padding:72px 0;scroll-margin-top:20px;}
 .price-row b{white-space:nowrap;font-size:18px;}
 .price-note{max-width:760px;margin:20px auto 0;background:linear-gradient(135deg,#fdf6ea,#f9efdd);border-left:4px solid var(--gold);padding:16px 22px;border-radius:14px;font-size:15px;color:#6b5b40;}
 .price-fresh{max-width:760px;margin:12px auto 0;text-align:center;font-size:13.5px;color:#9b8d82;}
-.price-fresh a{color:var(--rose-deep);font-weight:700;text-decoration:none;}
+.price-fresh a{
+  color:var(--rose-deep);
+  font-weight:700;
+  text-decoration:none;
+  white-space:nowrap; /* номер не разорвётся на +7 и остальное */
+}
+@media (max-width: 700px){
+  .price-fresh a{
+    display:block; /* на телефоне номер уходит на новую строку */
+    margin-top:4px;
+  }
+}
 .popular{display:inline-block;background:var(--gold);color:#fff;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;border-radius:20px;padding:3px 10px;margin-left:8px;vertical-align:middle;}
 
 .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;}
@@ -723,10 +734,9 @@ section { scroll-margin-top: 60px !important; }
     </button>
    </div>
   </div>
-  <p class="center" style="margin-top:26px;">
+<p style="margin-top:26px; display:flex; justify-content:center;">
     <a class="btn-salon-main" href="https://yandex.ru/maps/org/grace_nail/23354061767/gallery/" target="_blank">Все фото работ — на Яндекс Картах →</a>
-  </p>
- </div>
+  </p> </div>
 </section>
 
 <section style="background:var(--sand);" id="price">
@@ -748,7 +758,7 @@ section { scroll-margin-top: 60px !important; }
   </div>
   <div class="price-note">💛 На покрытие действует гарантия 5 дней: скол или отслойка — бесплатная коррекция.</div>
   <p class="price-fresh">Актуальность цен уточняйте у мастера по телефону <a href="tel:+79067073262">+7 906 707-32-62</a></p>
-  <p class="center" style="margin-top:26px;">
+  <p style="margin-top:26px; display:flex; justify-content:center;">
     <a class="btn-salon-main" href="https://wa.me/79782463262?text=Здравствуйте!%20Подскажите%20свободное%20время%20на%20маникюр">Узнать свободное время</a>
   </p>
  </div>
@@ -1182,7 +1192,7 @@ document.addEventListener('DOMContentLoaded', function() {
           <div class="promo-terms-hidden" id="promo-term-1">
             * Покажите путевку или билеты мастеру. <b>Важно:</b> обязательно предупредите о своем отпуске <u>при записи</u>, чтобы мы успели подготовить для вас особый уход!
           </div>
-          <a class="promo-btn" href="https://wa.me/79782463262?text=Здравствуйте!%20Хочу%20записаться%20по%20акции%20'Я%20на%20море'" target="_blank">Записаться на море 🌴</a>
+          <a class="promo-btn" href="https://wa.me/79782463262?text=Здравствуйте!%20Хочу%20записаться%20по%20акции%20'Я%20на%20море'" target="_blank">готовиться к морю 🌴</a>
         </div>
     `},
     { html: `
@@ -1194,7 +1204,7 @@ document.addEventListener('DOMContentLoaded', function() {
           <div class="promo-terms-hidden" id="promo-term-2">
             * Действует для новых клиентов. Пришлите скриншоты отзывов в WhatsApp или Telegram. <b>Важно:</b> скидка подтверждается мастером <u>при записи</u> на следующий визит до его начала.
           </div>
-          <a class="promo-btn" href="https://wa.me/79782463262?text=Здравствуйте!%20Хочу%20записаться%20по%20акции%20'Отзыв%20с%20фото'" target="_blank">Записаться со скидкой ⭐</a>
+          <a class="promo-btn" href="https://wa.me/79782463262?text=Здравствуйте!%20Хочу%20записаться%20по%20акции%20'Отзыв%20с%20фото'" target="_blank">Получить скидку ⭐</a>
         </div>
     `},
     { html: `
@@ -1206,7 +1216,7 @@ document.addEventListener('DOMContentLoaded', function() {
           <div class="promo-terms-hidden" id="promo-term-3">
             * Скидка для подруги действует при ее записи на сумму <u>от 2900 ₽</u>. Обязательно уточните у мастера <u>при записи</u>, что вы пришли по рекомендации!
           </div>
-          <a class="promo-btn" href="https://wa.me/79782463262?text=Здравствуйте!%20Хочу%20записаться%20по%20акции%20'Приведи%20подругу'" target="_blank">Записаться с подругой 💅</a>
+          <a class="promo-btn" href="https://wa.me/79782463262?text=Здравствуйте!%20Хочу%20записаться%20по%20акции%20'Приведи%20подругу'" target="_blank">Подарить подруге 💅</a>
         </div>
     `},
     { html: `
@@ -1218,7 +1228,7 @@ document.addEventListener('DOMContentLoaded', function() {
           <div class="promo-terms-hidden" id="promo-term-4">
             * Скидка действует на комплексы с покрытием. <b>Важно:</b> сообщите о подготовке к свадьбе <u>при записи</u>, чтобы мастер подготовила специальный уход и дизайн для торжества.
           </div>
-          <a class="promo-btn" href="https://wa.me/79782463262?text=Здравствуйте!%20Хочу%20записаться%20по%20акции%20'Моя%20прелесть'" target="_blank">Подготовиться к свадьбе 💍</a>
+          <a class="promo-btn" href="https://wa.me/79782463262?text=Здравствуйте!%20Хочу%20записаться%20по%20акции%20'Моя%20прелесть'" target="_blank">Готовиться к свадьбе 💍</a>
         </div>
     `},
     { html: `
