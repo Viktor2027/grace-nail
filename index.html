@@ -169,11 +169,21 @@ section{padding:72px 0;scroll-margin-top:20px;}
 .strip b{display:block;font-family:'Cormorant Garamond';font-size:30px;color:#e8c87e;line-height:1.1;text-shadow:0 0 22px rgba(232,200,126,.4);}
 .strip small{color:#bdb2ac;font-size:13px;letter-spacing:.4px;}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:44px;}
-.card{background:var(--white);border-radius:22px;padding:32px 28px;box-shadow:0 6px 24px rgba(109,92,83,.08);border:1px solid #efe7de;transition:transform .2s;}
+.card{background:var(--white);border-radius:22px;padding:24px 28px;box-shadow:0 6px 24px rgba(109,92,83,.08);border:1px solid #efe7de;transition:transform .2s;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;}
 .card:hover{transform:translateY(-4px);}
-.card .ico{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--sand),#eadfd3);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:18px;}
-.card h3{font-size:19px;font-weight:800;margin-bottom:10px;}
+.card .ico{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--sand),#eadfd3);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:0;}
+.card h3{font-size:18px;font-weight:800;margin-bottom:0;line-height:1.25;}
 .card p{color:var(--mocha);font-size:15px;}
+.card .hidden-text, .card .read-more-btn{grid-column:1 / -1;}
+.card .read-more-btn{justify-self:start;margin-top:8px;}
+
+@media (max-width: 700px){
+  .grid3{grid-template-columns:1fr;gap:12px;margin-top:24px;}
+  .card{padding:16px;column-gap:12px;border-radius:16px;}
+  .card .ico{width:42px;height:42px;border-radius:12px;font-size:20px;}
+  .card h3{font-size:16px;}
+  .card .read-more-btn{margin-top:6px;font-size:13px;}
+}
 .about{display:flex;gap:48px;flex-wrap:wrap;align-items:center;}
 .about-media{flex:0 0 380px;max-width:420px;width:100%;position:relative;}
 .about-media::before{content:"";position:absolute;inset:-24px -18px -16px;background:radial-gradient(ellipse at 50% 42%,rgba(232,200,126,.30),transparent 68%);filter:blur(16px);pointer-events:none;z-index:0;}
@@ -638,7 +648,7 @@ section { scroll-margin-top: 60px !important; }
    </div>
    <div class="card reveal">
      <div class="ico">☕</div>
-     <h3>Минимум спешки — максимум внимания</h3>
+     <h3>Min спешки —MAX внимания</h3>
      <div class="hidden-text" id="text-speed">
        Мы работаем строго по записи, чтобы вы не ждали в очереди. В уютном кабинете вас ждут тишина, комфорт, свежий кофе и мастер, занятая только вашими руками.
      </div>
