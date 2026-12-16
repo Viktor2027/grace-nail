@@ -1393,7 +1393,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
   if (form) {
-    form.addEventListener('submit', function(e) {
+       form.addEventListener('submit', function(e) {
       e.preventDefault();
 
       var name = (document.getElementById('luckyName').value || '').trim();
@@ -1407,8 +1407,29 @@ document.addEventListener('DOMContentLoaded', function() {
         + 'Дата и время: ' + time
         + (comment ? '\nКомментарий: ' + comment : '');
 
-      var url = 'https://wa.me/79782463262?text=' + encodeURIComponent(text);
-      window.open(url, '_blank');
+      var encoded = encodeURIComponent(text);
+      var phone = '79782463262';
+
+      // Копируем текст в буфер как запасной вариант
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function(){});
+      }
+
+      var ua = navigator.userAgent;
+      var isAndroid = /Android/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+      var url;
+      if (isAndroid) {
+        url = 'intent://send?phone=' + phone + '&text=' + encoded +
+              '#Intent;scheme=whatsapp;package=com.whatsapp;end';
+      } else if (isIOS) {
+        url = 'whatsapp://send?phone=' + phone + '&text=' + encoded;
+      } else {
+        url = 'https://wa.me/' + phone + '?text=' + encoded;
+      }
+
+      window.location.href = url;
 
       if (modal) modal.classList.remove('active');
       document.body.style.overflow = '';
