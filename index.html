@@ -1448,44 +1448,5 @@ window.addEventListener('load', function () {
     });
   }, 500);
 });
-</script>
-// Перехват ссылок WhatsApp и Telegram на мобильных (обход DNS-блокировок)
-document.addEventListener('click', function(e) {
-  var a = e.target.closest ? e.target.closest('a') : null;
-  if (!a) return;
-
-  var href = a.getAttribute('href') || '';
-  var ua = navigator.userAgent;
-  var isAndroid = /Android/i.test(ua);
-  var isIOS = /iPhone|iPad|iPod/i.test(ua);
-  if (!isAndroid && !isIOS) return;
-
-  // WhatsApp
-  var waMatch = href.match(/wa\.me\/(\d+)/);
-  if (waMatch) {
-    e.preventDefault();
-    var phone = waMatch[1];
-    var textEncoded = '';
-    var idx = href.indexOf('?text=');
-    if (idx !== -1) textEncoded = href.slice(idx + 6);
-    var waUrl = isAndroid
-      ? 'intent://send?phone=' + phone + (textEncoded ? '&text=' + textEncoded : '') + '#Intent;scheme=whatsapp;package=com.whatsapp;end'
-      : 'whatsapp://send?phone=' + phone + (textEncoded ? '&text=' + textEncoded : '');
-    window.location.href = waUrl;
-    return;
-  }
-
-  // Telegram
-  var tgMatch = href.match(/t\.me\/(?:\+)?(\d+)/);
-  if (tgMatch) {
-    e.preventDefault();
-    var tgPhone = tgMatch[1];
-    var tgUrl = isAndroid
-      ? 'intent://resolve?phone=' + tgPhone + '#Intent;scheme=tg;package=org.telegram.messenger;end'
-      : 'tg://resolve?phone=' + tgPhone;
-    window.location.href = tgUrl;
-    return;
-  }
-});
 </body>
 </html>
