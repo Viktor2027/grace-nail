@@ -817,12 +817,18 @@ section { scroll-margin-top: 60px !important; }
      <option value="tretyakovka">Третьяковская / центр</option>
      <option value="novokosino">Новокосино</option>
     </optgroup>
-    <optgroup label="Метро · розовая ветка и БКЛ">
+    <optgroup label="Метро · БКЛ и соседние линии">
+     <option value="lefortovo">Лефортово (БКЛ)</option>
+     <option value="nizhegorodskaya">Нижегородская (метро / БКЛ)</option>
+     <option value="dubrovka">Дубровка (метро)</option>
+     <option value="baumanskaya">Бауманская</option>
+     <option value="proletarskaya">Пролетарская</option>
      <option value="yuv">Юго-Восточная / Рязанский</option>
      <option value="kosino">Косино / Выхино / Жулебино</option>
      <option value="nekrasovka">Некрасовка</option>
     </optgroup>
     <optgroup label="МЦД · поезд до платформы Авиамоторная">
+     <option value="mcd_nizhegorodskaya">Нижегородская (МЦД)</option>
      <option value="mcdperovo">Перово (МЦД)</option>
      <option value="lyubertsy">Люберцы</option>
      <option value="tomilino">Томилино / Красково</option>
@@ -830,6 +836,12 @@ section { scroll-margin-top: 60px !important; }
      <option value="ramenskoe">Раменское / Кратово</option>
      <option value="reutov">Реутов (МЦД-4)</option>
      <option value="balashiha">Балашиха / Железнодорожный (МЦД-4)</option>
+    </optgroup>
+    <optgroup label="МЦК и электрички">
+     <option value="dubrovka_mcc">Дубровка (МЦК)</option>
+     <option value="ugreshskaya">Угрешская (МЦК)</option>
+     <option value="novokhokhlovskaya">Новохохловская (МЦК)</option>
+     <option value="andronovka">Андроновка (МЦК / D3)</option>
     </optgroup>
     <optgroup label="Трамвай и авто">
      <option value="izmaylovo">Измайлово / Соколиная Гора</option>
@@ -842,8 +854,7 @@ section { scroll-margin-top: 60px !important; }
     <div class="geo-route" id="rroute"></div>
     <div class="geo-verdict" id="rverdict"></div>
     <div class="geo-joke" id="rjoke"></div>
-    <div class="geo-cta"><a class="btn wa" id="rbtn" href="#">💬 Записаться на маникюр</a></div>
-   </div>
+   <div class="geo-cta"><a class="btn-salon-main" id="rbtn" href="https://mst.link/moshchenko_raisa1" target="_blank" rel="noopener">Записаться на маникюр</a></div>
    <details class="geo-all">
     <summary>Показать таблицу всех направлений</summary>
     <table>
@@ -855,6 +866,16 @@ section { scroll-margin-top: 60px !important; }
      <tr><td>От Новокосино — без пересадок</td><td>13 мин</td></tr>
      <tr><td>От Косино / Жулебино до маникюра</td><td>21 мин</td></tr>
      <tr><td>От Некрасовки до маникюра</td><td>29 мин</td></tr>
+     <tr><td>От Лефортово (БКЛ) до маникюра</td><td>10 мин</td></tr>
+     <tr><td>От Нижегородской (метро / БКЛ)</td><td>7 мин</td></tr>
+     <tr><td>От Нижегородской (МЦД)</td><td>9 мин</td></tr>
+     <tr><td>От Дубровки (метро) до маникюра</td><td>15 мин</td></tr>
+     <tr><td>От Дубровки (МЦК) до маникюра</td><td>15 мин</td></tr>
+     <tr><td>От Бауманской до маникюра</td><td>20 мин</td></tr>
+     <tr><td>От Пролетарской до маникюра</td><td>15 мин</td></tr>
+     <tr><td>От Угрешской (МЦК) до маникюра</td><td>18 мин</td></tr>
+     <tr><td>От Новохохловской (МЦК) до маникюра</td><td>14 мин</td></tr>
+     <tr><td>От Андроновки (МЦК / D3) до маникюра</td><td>9 мин</td></tr>
      <tr><td>От Люберец на МЦД — без пересадок</td><td>15–20 мин</td></tr>
      <tr><td>От Реутова через новый Серп и Молот</td><td>~25 мин</td></tr>
      <tr><td>От Балашихи через Серп и Молот</td><td>~40 мин</td></tr>
@@ -1212,6 +1233,16 @@ taganskaya:{t:"≈ 12 минут",r:"От Таганской: короткая �
 novogireevo:{t:"≈ 12 минут",r:"От Новогиреево: 3 станции без пересадок (9 мин) + 2–3 минуты пешком.",v:"Без единой пересадки 🚇",m:12},
 tretyakovka:{t:"≈ 14 минут",r:"От Третьяковской: 11 минут на метро + 2–3 минуты пешком от выхода 7.",v:"Центр в 14 минутах от вашего маникюра",m:14},
 novokosino:{t:"≈ 16 минут",r:"От Новокосино: 4 станции без пересадок (13 мин) + 2–3 минуты пешком.",v:"Вся жёлтая ветка — ваша",m:16},
+lefortovo:{t:"≈ 10 минут",r:"От Лефортово (БКЛ): 2 станции по БКЛ до Авиамоторной + 2–3 минуты пешком.",v:"Две остановки по Большому кольцу",m:10},
+nizhegorodskaya:{t:"≈ 7 минут",r:"От Нижегородской (метро / БКЛ): 1 станция по БКЛ без пересадок + 2–3 минуты пешком.",v:"Одна остановка — и вы на месте",m:7},
+mcd_nizhegorodskaya:{t:"≈ 9 минут",r:"От Нижегородской (МЦД): переход на БКЛ, 1 станция до Авиамоторной + 2–3 минуты пешком.",v:"С МЦД — с комфортом к мастеру",m:9},
+dubrovka:{t:"≈ 15 минут",r:"От Дубровки (метро): 2 станции до Римской, переход на Площадь Ильича, 1 станция до Авиамоторной + 2–3 минуты пешком.",v:"Одна пересадка — и вы у Раисы",m:15},
+dubrovka_mcc:{t:"≈ 15 минут",r:"От Дубровки (МЦК): 2 станции до Нижегородской, переход на БКЛ, 1 станция до Авиамоторной + 2–3 минуты пешком.",v:"МЦК довезёт с ветерком",m:15},
+baumanskaya:{t:"≈ 20 минут",r:"От Бауманской: пересадка на Курской / Электрозаводской, 2–3 станции до Авиамоторной + пешком.",v:"Из центра — быстрее, чем кажется",m:20},
+proletarskaya:{t:"≈ 15 минут",r:"От Пролетарской: 2 станции до Римской, переход на Площадь Ильича, 1 станция до Авиамоторной + 2–3 минуты пешком.",v:"Через Римскую — и вы у цели",m:15},
+ugreshskaya:{t:"≈ 18 минут",r:"От Угрешской (МЦК): 2 станции до Нижегородской, переход на БКЛ, 1 станция до Авиамоторной + 2–3 минуты пешком.",v:"С МЦК — быстро и без пробок",m:18},
+novokhokhlovskaya:{t:"≈ 14 минут",r:"От Новохохловской (МЦК): 1 станция до Нижегородской, переход на БКЛ, 1 станция до Авиамоторной + 2–3 минуты пешком.",v:"Одна пересадка — и в кресле мастера",m:14},
+andronovka:{t:"≈ 9 минут",r:"От Андроновки (МЦК / D3): 1 остановка на электричке D3 до платформы Авиамоторная + 2–3 минуты пешком.",v:"Электричка — самый быстрый путь",m:9},
 yuv:{t:"≈ 21 минута",r:"От Юго-Восточной: розовая ветка до Нижегородской (переход через платформу), далее 1 станция + 2–3 минуты пешком.",v:"Пересадка — просто шаг через платформу",m:21},
 kosino:{t:"≈ 24 минуты",r:"От Косино / Выхино / Жулебино: розовая ветка ~21 мин + 2–3 минуты пешком.",v:"Юго-восток Москвы — в получасе",m:24},
 nekrasovka:{t:"≈ 32 минуты",r:"От Некрасовки: розовая ветка ~29 мин, пересадка через платформу + 2–3 минуты пешком.",v:"Розовая ветка довезёт прямо к нам",m:32},
@@ -1244,13 +1275,9 @@ function calc(k){
  document.getElementById('rroute').innerHTML=d.r;
  document.getElementById('rverdict').innerHTML=d.v;
  document.getElementById('rjoke').innerHTML=joke(d.m);
- var sel=document.getElementById('from');
- var name=sel.options[sel.selectedIndex].text;
- document.getElementById('rbtn').href='https://wa.me/79782463262?text='+encodeURIComponent('Здравствуйте! Хочу записаться на маникюр. Еду от: '+name);
  box.className='geo-result show';
  box.style.display='block';
 }
-
 document.addEventListener('DOMContentLoaded', function() {
   // 1. Карусель портфолио
   var portfolioData = [
