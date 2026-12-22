@@ -382,6 +382,78 @@ section { scroll-margin-top: 60px !important; }
 .lightbox .close-btn { position: absolute; top: 20px; right: 30px; color: #fff; font-size: 44px; font-family: Arial, sans-serif; cursor: pointer; line-height: 1; transition: color 0.2s; user-select: none; }
 .lightbox .close-btn:hover { color: var(--rose); }
 @media(max-width: 560px) { .lightbox .close-btn { top: 10px; right: 15px; font-size: 36px; } }
+
+/* ПЛАШКА ПОЛИТИКИ НАД ЛИПКОЙ ПАНЕЛЬЮ */
+.privacy-pill {
+  position: fixed;
+  right: 12px;
+  bottom: 84px;
+  z-index: 9997;
+  background: rgba(28, 24, 25, 0.85);
+  color: #c9b8ae;
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 14px;
+  text-decoration: none;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  backdrop-filter: blur(4px);
+  transition: color .2s, border-color .2s, bottom .2s;
+}
+.privacy-pill:hover {
+  color: #e8c87e;
+  border-color: #d4af37;
+}
+
+/* КОМПАКТНОЕ УВЕДОМЛЕНИЕ О COOKIE */
+#cookie-notification {
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  bottom: 76px;
+  z-index: 9998;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(28, 24, 25, 0.95);
+  color: #e8ddd6;
+  font-size: 12px;
+  line-height: 1.35;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  backdrop-filter: blur(6px);
+  max-width: 720px;
+  margin: 0 auto;
+}
+#cookie-notification a {
+  color: #e8c87e;
+  text-decoration: underline;
+}
+#cookie-accept {
+  background: #d4af37;
+  color: #2a2118;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (max-width: 480px) {
+  #cookie-notification {
+    font-size: 11px;
+    padding: 7px 10px;
+    gap: 8px;
+  }
+  #cookie-accept {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+}
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -813,6 +885,9 @@ section { scroll-margin-top: 60px !important; }
  <p class="seo-line">посадочная страница создана Иванченко Виктором</p>
 </footer>
 
+<!-- ПЛАШКА ПОЛИТИКИ НАД ЛИПКОЙ ПАНЕЛЬЮ -->
+<a href="privacy.html" target="_blank" id="privacyPill" class="privacy-pill">Политика конфиденциальности</a>
+
 <div class="sticky">
  <a class="sticky-ico wa" href="https://wa.me/79782463262?text=Здравствуйте!%20Хочу%20записаться" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
  <a class="sticky-ico tg" href="https://t.me/+79782463262" aria-label="Написать в Telegram"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
@@ -825,11 +900,10 @@ section { scroll-margin-top: 60px !important; }
   <img id="lightboxImg" src="" alt="Увеличенное фото работы">
 </div>
 
-<!-- УВЕДОМЛЕНИЕ О COOKIE -->
-<div id="cookie-notification" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(35, 31, 32, 0.96); color: #fff; padding: 16px 20px; z-index: 100001; display: none; font-size: 14px; text-align: center; border-top: 2px solid #d4af37; box-shadow: 0 -10px 30px rgba(0,0,0,0.4);">
-    <p style="margin: 0 0 8px;">Этот сайт использует файлы cookie и сервис Яндекс.Метрика для анализа посещаемости.</p>
-    <p style="margin: 0 0 12px; font-size: 12px; color: #bdb2ac;">Продолжая использовать сайт, вы соглашаетесь с <a href="privacy.html" target="_blank" style="color: #e8c87e; text-decoration: underline;">Политикой конфиденциальности</a>.</p>
-    <button id="cookie-accept" style="background: #d4af37; color: #2a2118; border: none; padding: 10px 24px; border-radius: 30px; font-weight: 800; cursor: pointer; font-size: 14px;">Принять</button>
+<!-- КОМПАКТНОЕ УВЕДОМЛЕНИЕ О COOKIE -->
+<div id="cookie-notification">
+  <span>Мы используем cookie и Яндекс.Метрику. <a href="privacy.html" target="_blank">Политика конфиденциальности</a></span>
+  <button id="cookie-accept" type="button">Принять</button>
 </div>
 
 <script>
@@ -1070,7 +1144,7 @@ if (fromSelect) {
   });
 }
 
-// ПОРТФОЛИО (1-foto.jpeg ... 10-foto.jpeg)
+// ПОРТФОЛИО
 var portfolioItems = [
   {src:"1-foto.jpeg", alt:"Маникюр Grace Nail работа 1"},
   {src:"2-foto.jpeg", alt:"Маникюр Grace Nail работа 2"},
@@ -1099,12 +1173,13 @@ var promos = [
 ];
 initInfiniteCarousel('promoViewport', 'promoTrack', 'promoPrev', 'promoNext', promos, 1);
 
-// ЛАЙТБОКС ЗАКРЫТИЕ
+// ЛАЙТБОКС
 var lightbox = document.getElementById('lightbox');
 var lightboxClose = document.getElementById('lightboxClose');
 if (lightbox && lightboxClose) {
   lightboxClose.addEventListener('click', function(){ lightbox.classList.remove('active'); });
   lightbox.addEventListener('click', function(e){ if (e.target === lightbox) lightbox.classList.remove('active'); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && lightbox.classList.contains('active')) lightbox.classList.remove('active'); });
 }
 
 // МОДАЛЬНОЕ ОКНО "СЧАСТЛИВОЕ ПИСЬМО"
@@ -1152,17 +1227,44 @@ if ('IntersectionObserver' in window) {
   reveals.forEach(function(el) { el.classList.add('in'); });
 }
 
-// УВЕДОМЛЕНИЕ О COOKIE
+// ПОЗИЦИОНИРОВАНИЕ БАННЕРА COOKIE И ПЛАШКИ ПОЛИТИКИ НАД ЛИПКОЙ ПАНЕЛЬЮ
+function positionFixedElements() {
+  var sticky = document.querySelector('.sticky');
+  var banner = document.getElementById('cookie-notification');
+  var pill = document.getElementById('privacyPill');
+  if (!sticky) return;
+  var h = sticky.offsetHeight;
+
+  var bannerVisible = banner && banner.style.display === 'flex' && banner.offsetHeight > 0;
+  if (banner) {
+    banner.style.bottom = (h + 10) + 'px';
+  }
+  if (pill) {
+    if (bannerVisible) {
+      pill.style.bottom = (h + banner.offsetHeight + 20) + 'px';
+    } else {
+      pill.style.bottom = (h + 10) + 'px';
+    }
+  }
+}
+
 document.addEventListener('DOMContentLoaded', function() {
   var cookieBanner = document.getElementById('cookie-notification');
   var acceptBtn = document.getElementById('cookie-accept');
+
   if (!localStorage.getItem('cookieConsent')) {
-    cookieBanner.style.display = 'block';
+    cookieBanner.style.display = 'flex';
   }
+
+  positionFixedElements();
+  window.addEventListener('resize', positionFixedElements);
+  window.addEventListener('load', positionFixedElements);
+
   if (acceptBtn) {
     acceptBtn.addEventListener('click', function() {
       localStorage.setItem('cookieConsent', 'true');
       cookieBanner.style.display = 'none';
+      positionFixedElements();
     });
   }
 });
