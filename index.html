@@ -14,7 +14,7 @@
     ym(115282848, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/115282848" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
+<!-- /Yandex.Metrika counter -->    
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237a1a32'/%3E%3Ctext x='24' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23d4af37'%3EG%3C/text%3E%3Ctext x='42' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23d4af37'%3EN%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#7a1a32">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,8 +25,6 @@
 <meta property="og:description" content="10 лет опыта · гарантия 5 дней · персональные материалы · 2 минуты от метро, выход 7.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:url" content="https://www.grace-nail.ru/">
-<meta property="og:image" content="https://www.grace-nail.ru/gn-logo.webp">
 
 <!-- ОПТИМИЗАЦИЯ ШРИФТОВ -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,24 +69,77 @@ h2{font-size:clamp(28px,4.5vw,42px);font-weight:600;text-align:center;line-heigh
 section{padding:72px 0;scroll-margin-top:20px;}
 .eyebrow{display:block;text-align:center;text-transform:uppercase;letter-spacing:3.5px;font-size:12px;font-weight:700;color:var(--gold);margin-bottom:14px;}
 
-.burgundy-text {color: #7a1a32; display: inline-block; font-weight: 800;}
-.gold-gradient-text {background: linear-gradient(135deg, #f5dfa8 0%, #d4af37 50%, #a8791f 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;}
-
-.btn-salon-main {
-    display: inline-flex; align-items: center; justify-content: center;
-    background: #5a1022; color: #e8c87e !important; padding: 14px 25px;
-    border-radius: 6px; text-decoration: none; font-weight: 800; font-size: 14px;
-    letter-spacing: 0.5px; text-transform: uppercase; border: 2px solid #d4af37;
-    box-shadow: 0 15px 30px rgba(90, 16, 34, 0.3); transition: all 0.3s ease;
-    margin: 6px; cursor: pointer; text-align: center;
+/* БОРДОВЫЙ ГРАДИЕНТ ДЛЯ ЦЕН */
+.burgundy-text {
+    color: #7a1a32;
+    display: inline-block;
+    font-weight: 800;
 }
-.btn-salon-main:hover {transform: translateY(-2px); background: #d4af37; color: #5a1022 !important; border-color: #5a1022; box-shadow: 0 25px 40px rgba(212,175,55,0.4);}
-.read-more-btn {display: inline-flex; align-items: center; gap: 6px; color: #b99767; font-weight: 700; font-size: 14px; cursor: pointer; background: none; border: none; margin-top: 10px; padding: 0; transition: color 0.2s;}
-.read-more-btn:hover {color: #8a6d3b;}
-.read-more-btn svg {width: 16px; height: 16px; fill: currentColor; transition: transform 0.3s;}
-.read-more-btn.active svg {transform: rotate(180deg);}
-.hidden-text {display: none; margin-top: 8px; color: var(--mocha); font-size: 15px; line-height: 1.6;}
-.hidden-text.show {display: block;}
+/* ЗОЛОТОЙ ГРАДИЕНТ ДЛЯ ПОДПИСИ */
+.gold-gradient-text {
+    background: linear-gradient(135deg, #f5dfa8 0%, #d4af37 50%, #a8791f 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+/* КНОПКИ В СТИЛЕ "СЧАСТЛИВОЕ ПИСЬМО" */
+.btn-salon-main {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #5a1022;
+    color: #e8c87e !important; 
+    padding: 14px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border: 2px solid #d4af37; 
+    box-shadow: 0 15px 30px rgba(90, 16, 34, 0.3); 
+    transition: all 0.3s ease;
+    margin: 6px;
+    cursor: pointer;
+    text-align: center;
+}
+.btn-salon-main:hover {
+    transform: translateY(-2px);
+    background: #d4af37; 
+    color: #5a1022 !important;
+    border-color: #5a1022; 
+    box-shadow: 0 25px 40px rgba(212,175,55,0.4); 
+}
+/* КНОПКА ПОДРОБНЕЕ */
+.read-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #b99767;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    margin-top: 10px;
+    padding: 0;
+    transition: color 0.2s;
+}
+.read-more-btn:hover { 
+    color: #8a6d3b;
+}
+.read-more-btn svg { 
+    width: 16px; 
+    height: 16px; 
+    fill: currentColor; 
+    transition: transform 0.3s; 
+}
+.read-more-btn.active svg { 
+    transform: rotate(180deg); 
+}
+.hidden-text { display: none; margin-top: 8px; color: var(--mocha); font-size: 15px; line-height: 1.6;}
+.hidden-text.show { display: block; }
 
 .hero{position:relative;color:#fff;text-align:center;padding:64px 20px 80px;background:linear-gradient(160deg,#2a2226 0%,#4a3a3d 55%,#6d5457 100%);overflow:hidden;}
 .hero::before{content:"";position:absolute;inset:-6%;background:radial-gradient(ellipse 60% 50% at 70% 20%,rgba(192,138,142,.35),transparent),radial-gradient(ellipse 50% 40% at 20% 85%,rgba(185,151,103,.22),transparent);animation:auroraDrift 26s ease-in-out infinite alternate;}
@@ -128,6 +179,7 @@ section{padding:72px 0;scroll-margin-top:20px;}
 .strip b{display:block;font-family:'Cormorant Garamond';font-size:30px;color:#e8c87e;line-height:1.1;text-shadow:0 0 22px rgba(232,200,126,.4);}
 .strip small{color:#bdb2ac;font-size:13px;letter-spacing:.4px;}
 
+/* ОПТИМИЗИРОВАННЫЕ КАРТОЧКИ "ПОЧЕМУ ВЫБИРАЮТ НАС" */
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:44px;}
 .grid3.has-open { align-items: start; }
 .card{background:var(--white);border-radius:22px;padding:24px 28px;box-shadow:0 6px 24px rgba(109,92,83,.08);border:1px solid #efe7de;transition:transform .2s;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;}
@@ -137,6 +189,7 @@ section{padding:72px 0;scroll-margin-top:20px;}
 .card p{color:var(--mocha);font-size:15px;}
 .card .hidden-text, .card .read-more-btn{grid-column:1 / -1;}
 .card .read-more-btn{justify-self:start;margin-top:8px;}
+
 @media (max-width: 700px){
   .grid3{grid-template-columns:1fr;gap:12px;margin-top:24px;}
   .card{padding:16px;column-gap:12px;border-radius:16px;}
@@ -152,8 +205,26 @@ section{padding:72px 0;scroll-margin-top:20px;}
 .photo-frame::before{content:"";position:absolute;inset:-11px;border-radius:163px 163px 38px 38px;border:1px solid rgba(185,151,103,.4);pointer-events:none;}
 .about-viewport{border-radius:140px 140px 18px 18px;overflow:hidden;background:var(--sand);}
 .about-slider-track{display:flex;transition:transform .6s cubic-bezier(.4,0,.2,1);}
-.about-slide{flex:0 0 100%;position: relative;width: 100%;padding-top: 125%;background: linear-gradient(150deg,#f7f1e9,#e9dbcc);overflow: hidden;}
-.about-slide img {position: absolute;top: 0; left: 0;width: 100%;height: 100%;object-fit: cover;display: block;}
+
+/* ФИКС ФОТО НА МОБИЛКАХ */
+.about-slide{
+  flex:0 0 100%;
+  position: relative;
+  width: 100%;
+  padding-top: 125%;
+  background: linear-gradient(150deg,#f7f1e9,#e9dbcc);
+  overflow: hidden;
+}
+.about-slide img {
+  position: absolute;
+  top: 0; 
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .about-slider-dots{text-align:center;margin-top:16px;}
 .about-slider-dots .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#dccfc2;margin:0 4px;cursor:pointer;transition:.2s;}
 .about-slider-dots .dot.active{background:var(--rose-deep);transform:scale(1.2);}
@@ -172,19 +243,49 @@ section{padding:72px 0;scroll-margin-top:20px;}
 .car-hint .pc{display:none;}
 @media(min-width:700px){.car-hint .pc{display:inline;}.car-hint .mob{display:none;}}
 
+/* КАРУСЕЛЬ (ОБЩАЯ) */
 .car-stage{position:relative; overflow:hidden;}
 .car-viewport, .promo-car-viewport {
-  position: relative; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none;
-  cursor: grab; border-radius: 20px; outline: none; min-height: 200px;
+  position: relative; 
+  overflow-x: auto; 
+  overflow-y: hidden; 
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch; 
+  scrollbar-width: none; 
+  -ms-overflow-style: none;
+  cursor: grab;
+  border-radius: 20px;
+  outline: none;
+  min-height: 200px;
 }
 .car-viewport::-webkit-scrollbar, .promo-car-viewport::-webkit-scrollbar { display: none; }
 .car-viewport.dragging, .promo-car-viewport.dragging { cursor: grabbing; }
 .car-track, .promo-car-track{display:flex;}
 .car-item{flex:0 0 50%; padding:0 7px; scroll-snap-align: start; scroll-snap-stop: always;}
 @media(min-width:700px){.car-item{flex:0 0 25%;}}
-.car-item .ph{aspect-ratio:3/4;background:var(--sand);border-radius:18px;overflow:hidden;border:1px solid #eee2d6;user-select:none;-webkit-user-drag:none;width: 100%;position: relative;}
-.car-item .ph img {width: 100%;height: 100%;object-fit: cover;display: block;cursor: zoom-in;pointer-events: none;position: absolute;top: 0; left: 0;}
+
+.car-item .ph{
+  aspect-ratio:3/4;
+  background:var(--sand);
+  border-radius:18px;
+  overflow:hidden;
+  border:1px solid #eee2d6;
+  user-select:none;
+  -webkit-user-drag:none;
+  width: 100%;
+  position: relative;
+}
+.car-item .ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+  pointer-events: none;
+  position: absolute;
+  top: 0; left: 0;
+}
+
 .car-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:50px;height:50px;padding:0;border-radius:50%;border:1px solid rgba(185,151,103,.55);background:rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--wine);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 28px rgba(109,92,83,.25);transition:background .2s,color .2s,box-shadow .2s,border-color .2s,transform .12s;}
 .car-nav svg{width:22px;height:22px;display:block;transition:transform .2s;}
 .car-nav:hover{background:linear-gradient(135deg,var(--wine),var(--wine2));color:#e8c87e;border-color:#d4af37;box-shadow:0 12px 32px rgba(122,26,50,.42);}
@@ -195,6 +296,7 @@ section{padding:72px 0;scroll-margin-top:20px;}
 .car-nav.next:hover svg{transform:translateX(3px);}
 @media(max-width:560px){.car-nav{width:42px;height:42px;}.car-nav svg{width:19px;height:19px;}.car-nav.prev{left:6px;}.car-nav.next{right:6px;}}
 
+/* ПРАЙС */
 .price-card{max-width:760px;margin:44px auto 0;background:var(--white);border-radius:26px;padding:18px 34px;box-shadow:0 10px 34px rgba(109,92,83,.1);border:1px solid #efe7de;}
 .price-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:17px 0;border-bottom:1px dashed #e8ddd2;}
 .price-row:last-child{border:none;}
@@ -202,8 +304,18 @@ section{padding:72px 0;scroll-margin-top:20px;}
 .price-row b{white-space:nowrap;font-size:18px;}
 .price-note{max-width:760px;margin:20px auto 0;background:linear-gradient(135deg,#fdf6ea,#f9efdd);border-left:4px solid var(--gold);padding:16px 22px;border-radius:14px;font-size:15px;color:#6b5b40;}
 .price-fresh{max-width:760px;margin:12px auto 0;text-align:center;font-size:13.5px;color:#9b8d82;}
-.price-fresh a{color:var(--rose-deep);font-weight:700;text-decoration:none;white-space:nowrap;}
-@media (max-width: 700px){.price-fresh a{display:block;margin-top:4px;}}
+.price-fresh a{
+  color:var(--rose-deep);
+  font-weight:700;
+  text-decoration:none;
+  white-space:nowrap;
+}
+@media (max-width: 700px){
+  .price-fresh a{
+    display:block;
+    margin-top:4px;
+  }
+}
 .popular{display:inline-block;background:var(--gold);color:#fff;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;border-radius:20px;padding:3px 10px;margin-left:8px;vertical-align:middle;}
 
 .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;}
@@ -223,6 +335,7 @@ section{padding:72px 0;scroll-margin-top:20px;}
 }
 @media(max-width:560px){.hero{padding:30px 16px 40px;}.hero .badges{grid-template-columns:repeat(2,minmax(0,1fr));}.hero .badges span{font-size:12px;padding:8px 10px;white-space:normal;}}
 
+/* ОТЗЫВЫ */
 .reviews-shell{max-width:760px;margin:40px auto 0;background:#fff;border-radius:26px;padding:34px 28px 28px;box-shadow:0 10px 34px rgba(109,92,83,.1);border:1px solid #efe7de;}
 .ya-badge{display:flex;justify-content:center;margin-bottom:18px;}
 .widget-box{width:100%;height:560px;overflow:hidden;position:relative;margin:0 auto;}
@@ -230,6 +343,7 @@ section{padding:72px 0;scroll-margin-top:20px;}
 .widget-link{text-decoration:none;color:#b3a89e;font-size:10px;position:absolute;bottom:8px;width:100%;text-align:center;left:0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .reviews-cta{text-align:center;margin-top:22px;}
 
+/* КАЛЬКУЛЯТОР */
 .geo-machine{max-width:680px;margin:40px auto 0;background:#fff;border-radius:26px;padding:36px 30px;box-shadow:0 10px 34px rgba(109,92,83,.1);border:1px solid #efe7de;text-align:center;}
 .geo-machine label{display:block;font-weight:700;font-size:15px;margin-bottom:14px;color:var(--ink);}
 .geo-select{width:100%;max-width:460px;padding:15px 20px;border-radius:16px;border:1.5px solid #ddcec0;background:var(--cream);font-family:'Manrope';font-size:16px;font-weight:600;color:var(--ink);cursor:pointer;}
@@ -247,6 +361,7 @@ section{padding:72px 0;scroll-margin-top:20px;}
 .geo-all td{padding:9px 12px;border-bottom:1px solid #f1e9e0;font-size:13.5px;color:#4c423d;}
 .geo-all td:last-child{text-align:right;font-weight:700;color:var(--rose-deep);white-space:nowrap;}
 
+/* КАК НАЙТИ */
 .find-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:44px;align-items:stretch;}
 @media(max-width:820px){.find-grid{grid-template-columns:1fr;}}
 .map-box{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(109,92,83,.12);min-height:380px;border:6px solid #fff;outline:1px solid #efe7de;}
@@ -259,6 +374,7 @@ section{padding:72px 0;scroll-margin-top:20px;}
 .step p{font-size:15px;color:#4c423d;}
 .step b{color:var(--ink);}
 
+/* FAQ */
 .faq{max-width:760px;margin:40px auto 0;}
 details{background:#fff;border-radius:16px;border:1px solid #efe7de;margin-bottom:12px;overflow:hidden;}
 summary{padding:19px 24px;font-weight:700;cursor:pointer;list-style:none;position:relative;padding-right:50px;font-size:16px;}
@@ -266,6 +382,7 @@ summary::after{content:"+";position:absolute;right:22px;top:50%;transform:transl
 details[open] summary::after{content:"–";}
 details p{padding:0 24px 20px;color:var(--mocha);font-size:15px;}
 
+/* ПОДВАЛ */
 .final{background:linear-gradient(160deg,#2a2226,#4a3a3d 60%,#6d5457);color:#fff;text-align:center;position:relative;overflow:hidden;}
 .final::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 45% at 30% 20%,rgba(192,138,142,.3),transparent);}
 .final .wrap{position:relative;}
@@ -277,9 +394,45 @@ footer a{color:#c9b8ae;text-decoration:none;}
 .footer-mark{width:44px;height:44px;margin:0 auto 10px;display:block;opacity:.9;}
 .seo-line{font-size:11px;color:#6b615c;line-height:1.9;max-width:720px;margin:10px auto 0;opacity:.75;}
 
-.top-nav {position: fixed;top: 0; left: 0; right: 0;background-color: #7a1a32; background-image: url('gradient-promo.jpeg'); background-size: cover;background-position: left top; border-bottom: 1px solid rgba(212,175,55,0.3); box-shadow: 0 4px 20px rgba(0,0,0,0.2);z-index: 9998;filter: brightness(1.15);}
-.sticky {position: fixed;bottom: 0; left: 0; right: 0;background-color: #7a1a32; background-image: url('gradient-promo.jpeg'); background-size: cover;background-position: left center; border-top: 1px solid rgba(212,175,55,0.3); box-shadow: 0 -8px 32px rgba(0,0,0,0.2);padding: 10px 14px;display: flex;justify-content: center;align-items: center;gap: 12px;z-index: 9999;filter: brightness(1.15);}
-.promo-section {background-color: #4a151e; background-image: url('gradient-promo.jpeg');background-size: cover;background-position: center;padding: 100px 0 80px;position: relative;overflow: hidden;}
+/* ВЕРХНЯЯ И НИЖНЯЯ ПАНЕЛИ */
+.top-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background-color: #7a1a32; 
+  background-image: url('gradient-promo.jpeg'); 
+  background-size: cover;
+  background-position: left top; 
+  border-bottom: 1px solid rgba(212,175,55,0.3); 
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  z-index: 9998;
+  filter: brightness(1.15); 
+}
+.sticky {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background-color: #7a1a32; 
+  background-image: url('gradient-promo.jpeg'); 
+  background-size: cover;
+  background-position: left center; 
+  border-top: 1px solid rgba(212,175,55,0.3); 
+  box-shadow: 0 -8px 32px rgba(0,0,0,0.2);
+  padding: 10px 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  z-index: 9999;
+  filter: brightness(1.15); 
+}
+.promo-section {
+  background-color: #4a151e; 
+  background-image: url('gradient-promo.jpeg');
+  background-size: cover;
+  background-position: center;
+  padding: 100px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
 .sticky-ico{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .18s;flex-shrink:0;}
 .sticky-ico:hover{transform:translateY(-3px) scale(1.06);}
 .sticky-ico.wa{background:linear-gradient(135deg,#2fd672,#1fb959);box-shadow:0 6px 18px rgba(37,211,102,.4);}
@@ -302,6 +455,7 @@ footer a{color:#c9b8ae;text-decoration:none;}
 body { padding-top: 53px; }
 section { scroll-margin-top: 60px !important; }
 
+/* ФИКС МЕНЮ НА МОБИЛКАХ */
 @media(max-width: 799px) {
   .top-nav-scroll { flex-wrap: wrap; overflow-x: visible; white-space: normal; justify-content: center; padding: 0 4px; }
   .top-nav-scroll a { flex: 0 0 25%; text-align: center; font-size: 10.5px; padding: 12px 2px; letter-spacing: 0; white-space: normal; line-height: 1.2; box-sizing: border-box; }
@@ -312,12 +466,14 @@ section { scroll-margin-top: 60px !important; }
 .nav-promo { color: #e8c87e !important; border: 1px solid #d4af37; border-radius: 4px; margin: 6px 4px; padding: 10px 15px !important; animation: blinkGold 1.5s infinite alternate; box-shadow: 0 0 5px rgba(212,175,55,0.3); }
 @keyframes blinkGold { 0% { box-shadow: 0 0 5px rgba(212,175,55,0.2); background: rgba(212,175,55,0.05); } 100% { box-shadow: 0 0 20px rgba(212,175,55,0.8), inset 0 0 10px rgba(212,175,55,0.3); background: rgba(212,175,55,0.15); } }
 
+/* ФИКС ПРОМО КАРУСЕЛИ (1 на телефоне, 3 на ПК) */
 .promo-car-stage { position: relative; margin-top: 40px; z-index: 3; padding-top: 30px; }
 .promo-car-viewport { padding: 30px 0 20px; }
 .promo-car-track { display: flex; align-items: stretch; }
 .promo-car-item { flex: 0 0 100%; padding: 0 15px; scroll-snap-align: start; scroll-snap-stop: always; box-sizing: border-box; display: flex; align-items: stretch; }
 @media(min-width: 800px) { .promo-car-item { flex: 0 0 33.333%; } } 
 
+/* КОГДА ОТКРЫТО "ПОДРОБНЕЕ" — КАРТОЧКИ БОЛЬШЕ НЕ ТЯНУТСЯ ДРУГ ЗА ДРУГОМ */
 .promo-car-track.has-open,
 .promo-car-track:has(.promo-terms-hidden.show) { align-items: flex-start; }
 .promo-car-track.has-open .promo-car-item,
@@ -326,11 +482,20 @@ section { scroll-margin-top: 60px !important; }
 .promo-car-track:has(.promo-terms-hidden.show) .promo-card { height: auto; min-height: 260px; }
 
 .promo-card { 
-  background: rgba(255, 252, 248, 0.95); backdrop-filter: blur(5px); border-radius: 12px; padding: 28px 24px; 
-  position: relative; border: 1px solid #d4af37; 
+  background: rgba(255, 252, 248, 0.95); 
+  backdrop-filter: blur(5px); 
+  border-radius: 12px; 
+  padding: 28px 24px; 
+  position: relative; 
+  border: 1px solid #d4af37; 
   box-shadow: 0 20px 40px rgba(0,0,0,0.1), inset 0 0 0 4px #fffcf8, inset 0 0 0 5px rgba(212,175,55,0.3); 
   transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s; 
-  display: flex; flex-direction: column; height: 100%; width: 100%; min-height: 0; box-sizing: border-box;
+  display: flex; 
+  flex-direction: column; 
+  height: 100%; 
+  width: 100%;
+  min-height: 0;
+  box-sizing: border-box;
 }
 .promo-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 30px 60px rgba(0,0,0,0.15), inset 0 0 0 4px #fffcf8, inset 0 0 0 5px rgba(212,175,55,0.6), 0 0 30px rgba(212,175,55,0.2); }
 .promo-badge { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #f5dfa8 0%, #d4af37 50%, #a8791f 100%); color: #2b0811; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 23px; font-weight: 700; width: 62px; height: 62px; border-radius: 50%; position: absolute; top: -22px; right: 18px; box-shadow: 0 8px 20px rgba(0,0,0,0.3), inset 0 2px 5px rgba(255,255,255,0.5); border: 2px dashed rgba(43, 8, 17, 0.3); transform: rotate(10deg); z-index: 5;}
@@ -338,20 +503,84 @@ section { scroll-margin-top: 60px !important; }
 .promo-card p { color: #5a4a42; font-size: 14.5px; margin-bottom: 10px; flex-grow: 0; line-height: 1.55; }
 .promo-terms { font-size: 12.5px; color: #7a6b62; background: rgba(212,175,55,0.08); padding: 15px; border-radius: 8px; border-left: 3px solid #d4af37; line-height: 1.5; margin-bottom: 20px; }
 .promo-terms b { color: #9b2242; font-weight: 700; }
-.promo-btn {display: block;width: 100%;text-align: center;background: #3b0611; color: #e8c87e; border: 2px solid #d4af37; padding: 12px 18px;border-radius: 6px;text-decoration: none;font-weight: 700;font-size: 13.5px;letter-spacing: 0.5px;text-transform: uppercase;transition: all 0.3s ease;margin-top: auto;cursor: pointer;}
-.promo-btn:hover {background: #d4af37; color: #3b0611; border-color: #3b0611; box-shadow: 0 25px 40px rgba(212,175,55,0.4);}
+.promo-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: #3b0611; 
+    color: #e8c87e; 
+    border: 2px solid #d4af37; 
+    padding: 12px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13.5px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    margin-top: auto;
+    cursor: pointer;
+}
+.promo-btn:hover {
+    background: #d4af37; 
+    color: #3b0611; 
+    border-color: #3b0611; 
+    box-shadow: 0 25px 40px rgba(212,175,55,0.4); 
+}
 .promo-btn-details { display: block; width: 100%; text-align: left; background: none; border: none; color: #d4af37; font-weight: 700; font-size: 13.5px; cursor: pointer; margin-bottom: 6px; padding: 0; }
 .promo-btn-details svg { width: 16px; height: 16px; fill: currentColor; vertical-align: middle; transition: transform 0.3s; }
 .promo-btn-details.active svg { transform: rotate(180deg); }
 .promo-terms-hidden { display: none; margin-bottom: 14px; color: #5a4a42; font-size: 13px; line-height: 1.5; background: rgba(212,175,55,0.08); padding: 10px; border-radius: 6px;}
 .promo-terms-hidden.show { display: block; }
 
-.lucky-letter-trigger { grid-column: 1 / -1; background: #3b0611; border: 2px solid #d4af37; border-radius: 12px; padding: 25px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 15px 30px rgba(43, 8, 17, 0.3); margin-top: 20px; }
-.lucky-letter-trigger:hover { transform: translateY(-5px); box-shadow: 0 25px 40px rgba(212,175,55,0.4); background: #d4af37; border-color: #3b0611; }
-@media(max-width: 768px) { .lucky-letter-trigger { flex-direction: column; text-align: center; gap: 15px; } }
-.lucky-trigger-text h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; color: #e8c87e; margin-bottom: 5px; transition: color 0.3s;}
-.lucky-trigger-text p { color: #d4c3b6; font-size: 14px; margin: 0; transition: color 0.3s;}
-.lucky-trigger-btn { background: #d4af37; color: #2b0811; padding: 12px 25px; border-radius: 30px; font-weight: 800; font-size: 14px; text-transform: uppercase; white-space: nowrap; box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: all 0.3s;}
+.lucky-letter-trigger { 
+    grid-column: 1 / -1; 
+    background: #3b0611; 
+    border: 2px solid #d4af37; 
+    border-radius: 12px; 
+    padding: 25px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    cursor: pointer; 
+    transition: all 0.3s ease; 
+    box-shadow: 0 15px 30px rgba(43, 8, 17, 0.3); 
+    margin-top: 20px; 
+}
+.lucky-letter-trigger:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 25px 40px rgba(212,175,55,0.4); 
+    background: #d4af37; 
+    border-color: #3b0611; 
+}
+@media(max-width: 768px) { 
+    .lucky-letter-trigger { flex-direction: column; text-align: center; gap: 15px; } 
+}
+.lucky-trigger-text h3 { 
+    font-family: 'Cormorant Garamond', Georgia, serif; 
+    font-size: 28px; 
+    color: #e8c87e; 
+    margin-bottom: 5px; 
+    transition: color 0.3s;
+}
+.lucky-trigger-text p { 
+    color: #d4c3b6; 
+    font-size: 14px; 
+    margin: 0; 
+    transition: color 0.3s;
+}
+.lucky-trigger-btn { 
+    background: #d4af37; 
+    color: #2b0811; 
+    padding: 12px 25px; 
+    border-radius: 30px; 
+    font-weight: 800; 
+    font-size: 14px; 
+    text-transform: uppercase; 
+    white-space: nowrap; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2); 
+    transition: all 0.3s;
+}
 .lucky-letter-trigger:hover .lucky-trigger-text h3 { color: #3b0611; }
 .lucky-letter-trigger:hover .lucky-trigger-text p { color: #2b0811; }
 .lucky-letter-trigger:hover .lucky-trigger-btn { background: #3b0611; color: #e8c87e; box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
@@ -373,8 +602,8 @@ section { scroll-margin-top: 60px !important; }
 .lucky-form button { background: linear-gradient(135deg, #2fd672, #1fb959); color: #fff; border: none; padding: 16px; border-radius: 8px; font-weight: 800; font-size: 16px; cursor: pointer; margin-top: 10px; box-shadow: 0 8px 20px rgba(37,211,102,0.4); transition: transform 0.2s, box-shadow 0.2s; }
 .lucky-form button:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(37,211,102,0.5); }
 .form-disclaimer { font-size: 12px; color: #9b8d82; text-align: center; line-height: 1.5; margin-top: 10px; }
-.lucky-form input[type="checkbox"] { width: 16px; height: 16px; min-width: 16px; padding: 0; margin: 3px 0 0 0; accent-color: #7a1a32; flex-shrink: 0; }
 
+/* ЛАЙТБОКС */
 .lightbox { display: none; position: fixed; inset: 0; background: rgba(20, 16, 17, 0.95); z-index: 100000; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
 .lightbox.active { display: flex; opacity: 1; }
 .lightbox img { max-width: 92vw; max-height: 92vh; object-fit: contain; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); transform: scale(0.95); transition: transform 0.3s ease; }
@@ -383,6 +612,25 @@ section { scroll-margin-top: 60px !important; }
 .lightbox .close-btn:hover { color: var(--rose); }
 @media(max-width: 560px) { .lightbox .close-btn { top: 10px; right: 15px; font-size: 36px; } }
 
+/* КНОПКА ПОЛИТИКИ В ПОДВАЛЕ */
+.footer-privacy-btn {
+  display: inline-block;
+  padding: 7px 18px;
+  border: 1px solid rgba(212, 175, 55, 0.65);
+  border-radius: 20px;
+  color: #e8c87e;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  background: rgba(212, 175, 55, 0.07);
+  transition: all 0.25s ease;
+}
+.footer-privacy-btn:hover {
+  background: #d4af37;
+  color: #2a2118;
+  border-color: #d4af37;
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+}
 
 /* КОМПАКТНОЕ УВЕДОМЛЕНИЕ О COOKIE */
 #cookie-notification {
@@ -824,9 +1072,8 @@ section { scroll-margin-top: 60px !important; }
       <label for="luckyComment">Комментарий (необязательно)</label>
       <textarea id="luckyComment" rows="2" placeholder="Любые пожелания..."></textarea>
 
-      <!-- ЧЕКБОКС СОГЛАСИЯ (152-ФЗ) -->
       <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: #5a4a42; margin-top: 10px; text-align: left; font-weight: 500; margin-bottom: 0;">
-        <input type="checkbox" name="consent" required>
+        <input type="checkbox" name="consent" required style="width: 16px; height: 16px; min-width: 16px; margin: 3px 0 0 0;">
         <span>Я принимаю <a href="privacy.html" target="_blank" style="color: #7a1a32; font-weight: 700; text-decoration: underline;">политику конфиденциальности</a> и даю согласие на обработку персональных данных.</span>
       </label>
 
@@ -862,11 +1109,10 @@ section { scroll-margin-top: 60px !important; }
  <p><b style="color:#e0d5cd;">Grace Nail</b> · мастер Раиса · Москва, 2-я Кабельная ул., 15, офис 12 · м. Авиамоторная, выход 7</p>
  <p style="margin-top:8px;"><a href="https://yandex.ru/maps/org/grace_nail/23354061767/" target="_blank">Мы на Яндекс Картах</a> · <a href="https://2gis.ru/moscow/firm/70000001110815693" target="_blank">Мы в 2ГИС</a></p>
  <p style="margin-top:12px;">
-  <a class="footer-privacy-btn" href="privacy.html" target="_blank">Политика конфиденциальности</a>
-</p>
+   <a class="footer-privacy-btn" href="privacy.html" target="_blank">Политика конфиденциальности</a>
+ </p>
  <p class="seo-line">посадочная страница создана Иванченко Виктором</p>
 </footer>
-
 
 <div class="sticky">
  <a class="sticky-ico wa" href="https://wa.me/79782463262?text=Здравствуйте!%20Хочу%20записаться" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
@@ -887,364 +1133,434 @@ section { scroll-margin-top: 60px !important; }
 </div>
 
 <script>
-// ГЛОБАЛЬНАЯ ФУНКЦИЯ ДЛЯ КНОПОК "ПОДРОБНЕЕ"
-function toggleReadMore(btn, id) {
-  var el = null;
-  var card = btn && btn.closest ? btn.closest('.promo-card, .card, .about-text') : null;
-  if (card) {
-    el = card.querySelector('.promo-terms-hidden, .hidden-text');
-  }
-  if (!el && id) {
-    el = document.getElementById(id);
-  }
-  if (!el) return;
-
-  if (el.classList.contains('show')) {
-    el.classList.remove('show');
-    btn.classList.remove('active');
-    btn.innerHTML = 'Подробнее <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>';
-  } else {
-    el.classList.add('show');
-    btn.classList.add('active');
-    btn.innerHTML = 'Свернуть <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>';
-  }
-
-  var track = document.querySelector('.promo-car-track');
-  if (track) {
-    var anyOpen = track.querySelector('.promo-terms-hidden.show');
-    track.classList.toggle('has-open', !!anyOpen);
-  }
-
-  var grid = document.querySelector('.grid3');
-  if (grid) {
-    var anyCardOpen = grid.querySelector('.hidden-text.show');
-    grid.classList.toggle('has-open', !!anyCardOpen);
-  }
-}
-
-// ДИНАМИЧЕСКИЙ РАСЧЕТ ВЫСОТЫ ВЕРХНЕЙ ПАНЕЛИ
-function updateBodyPadding() {
-  var nav = document.querySelector('.top-nav');
-  if (nav) {
-    document.body.style.paddingTop = nav.offsetHeight + 'px';
-  }
-}
-window.addEventListener('load', updateBodyPadding);
-window.addEventListener('resize', updateBodyPadding);
-updateBodyPadding();
-
-// Слайдер "О мастере"
-(function(){
- var box=document.getElementById('aboutSlider');
- var track=document.getElementById('aboutSliderTrack');
- var dots=[].slice.call(document.querySelectorAll('.about-slider-dots .dot'));
- var bar=document.getElementById('aboutProgress');
- if(!box||!track||!dots.length)return;
- var total=dots.length,current=0,timer=null,DUR=5000;
- var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- function paint(){track.style.transform='translateX(-'+(current*100)+'%)';for(var i=0;i<dots.length;i++){dots[i].className='dot'+(i===current?' active':'');}}
- function restartBar(){if(!bar||reduce)return;bar.style.animation='none';void bar.offsetWidth;bar.style.animation='aboutProgress '+DUR+'ms linear forwards';bar.style.animationPlayState='running';}
- function stopBar(){if(bar)bar.style.animationPlayState='paused';}
- function schedule(){if(reduce)return;clearTimeout(timer);timer=setTimeout(function(){current=(current+1)%total;paint();restartBar();schedule();},DUR);}
- function go(i){current=i;paint();restartBar();schedule();}
- for(var d=0;d<dots.length;d++){(function(i){dots[i].addEventListener('click',function(){go(i);});})(d);}
- box.addEventListener('mouseenter',function(){clearTimeout(timer);stopBar();});
- box.addEventListener('mouseleave',function(){restartBar();schedule();});
- box.addEventListener('touchstart',function(){clearTimeout(timer);stopBar();},{passive:true});
- box.addEventListener('touchend',function(){restartBar();schedule();},{passive:true});
- document.addEventListener('visibilitychange',function(){if(document.hidden){clearTimeout(timer);stopBar();}else{restartBar();schedule();}});
- paint();restartBar();schedule();
-})();
-
-// УНИВЕРСАЛЬНАЯ КАРУСЕЛЬ
-function initInfiniteCarousel(viewportId, trackId, prevBtnId, nextBtnId, itemsData, clonesCount) {
-  var vp = document.getElementById(viewportId);
-  var track = document.getElementById(trackId);
-  var prev = document.getElementById(prevBtnId);
-  var next = document.getElementById(nextBtnId);
-  if (!vp || !track || !prev || !next) return;
-
-  var N = itemsData.length;
-  var CLONES = clonesCount || 3;
-
-  function make(item) {
-    var el = document.createElement('div');
-    el.className = viewportId === 'carViewport' ? 'car-item' : 'promo-car-item';
-    if (viewportId === 'carViewport') {
-      el.innerHTML = '<div class="ph"><img src="'+item.src+'" width="300" height="400" alt="'+item.alt+'" loading="lazy" decoding="async" draggable="false"></div>';
-    } else {
-      el.innerHTML = item.html;
+document.addEventListener('DOMContentLoaded', function(){
+  // ГЛОБАЛЬНАЯ ФУНКЦИЯ ДЛЯ КНОПОК "ПОДРОБНЕЕ"
+  window.toggleReadMore = function(btn, id) {
+    var el = null;
+    var card = btn && btn.closest ? btn.closest('.promo-card, .card, .about-text') : null;
+    if (card) {
+      el = card.querySelector('.promo-terms-hidden, .hidden-text');
     }
-    return el;
+    if (!el && id) {
+      el = document.getElementById(id);
+    }
+    if (!el) return;
+
+    if (el.classList.contains('show')) {
+      el.classList.remove('show');
+      btn.classList.remove('active');
+      btn.innerHTML = 'Подробнее <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>';
+    } else {
+      el.classList.add('show');
+      btn.classList.add('active');
+      btn.innerHTML = 'Свернуть <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>';
+    }
+
+    var track = document.querySelector('.promo-car-track');
+    if (track) {
+      var anyOpen = track.querySelector('.promo-terms-hidden.show');
+      track.classList.toggle('has-open', !!anyOpen);
+    }
+
+    var grid = document.querySelector('.grid3');
+    if (grid) {
+      var anyCardOpen = grid.querySelector('.hidden-text.show');
+      grid.classList.toggle('has-open', !!anyCardOpen);
+    }
+  };
+
+  // ДИНАМИЧЕСКИЙ РАСЧЕТ ВЫСОТЫ ВЕРХНЕЙ ПАНЕЛИ
+  function updateBodyPadding() {
+    var nav = document.querySelector('.top-nav');
+    if (nav) {
+      document.body.style.paddingTop = nav.offsetHeight + 'px';
+    }
   }
+  updateBodyPadding();
+  window.addEventListener('resize', updateBodyPadding);
+  window.addEventListener('load', updateBodyPadding);
 
-  for (var i = N - CLONES; i < N; i++) track.appendChild(make(itemsData[i]));
-  for (var i = 0; i < N; i++) track.appendChild(make(itemsData[i]));
-  for (var i = 0; i < CLONES; i++) track.appendChild(make(itemsData[i]));
+  // Слайдер "О мастере"
+  (function(){
+    var box=document.getElementById('aboutSlider');
+    var track=document.getElementById('aboutSliderTrack');
+    var dots=[].slice.call(document.querySelectorAll('.about-slider-dots .dot'));
+    var bar=document.getElementById('aboutProgress');
+    if(!box||!track||!dots.length)return;
+    var total=dots.length,current=0,timer=null,DUR=5000;
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function paint(){track.style.transform='translateX(-'+(current*100)+'%)';for(var i=0;i<dots.length;i++){dots[i].className='dot'+(i===current?' active':'');}}
+    function restartBar(){if(!bar||reduce)return;bar.style.animation='none';void bar.offsetWidth;bar.style.animation='aboutProgress '+DUR+'ms linear forwards';bar.style.animationPlayState='running';}
+    function stopBar(){if(bar)bar.style.animationPlayState='paused';}
+    function schedule(){if(reduce)return;clearTimeout(timer);timer=setTimeout(function(){current=(current+1)%total;paint();restartBar();schedule();},DUR);}
+    function go(i){current=i;paint();restartBar();schedule();}
+    for(var d=0;d<dots.length;d++){(function(i){dots[i].addEventListener('click',function(){go(i);});})(d);}
+    box.addEventListener('mouseenter',function(){clearTimeout(timer);stopBar();});
+    box.addEventListener('mouseleave',function(){restartBar();schedule();});
+    box.addEventListener('touchstart',function(){clearTimeout(timer);stopBar();},{passive:true});
+    box.addEventListener('touchend',function(){restartBar();schedule();},{passive:true});
+    document.addEventListener('visibilitychange',function(){if(document.hidden){clearTimeout(timer);stopBar();}else{restartBar();schedule();}});
+    paint();restartBar();schedule();
+  })();
 
-  function getStep() {
-    var firstChild = track.children[0];
-    return firstChild ? firstChild.getBoundingClientRect().width : 0;
-  }
+  // УНИВЕРСАЛЬНАЯ КАРУСЕЛЬ
+  function initInfiniteCarousel(viewportId, trackId, prevBtnId, nextBtnId, itemsData, clonesCount) {
+    var vp = document.getElementById(viewportId);
+    var track = document.getElementById(trackId);
+    var prev = document.getElementById(prevBtnId);
+    var next = document.getElementById(nextBtnId);
+    if (!vp || !track || !prev || !next) return;
 
-  function setInitialPos() {
-    var step = getStep();
-    if(step === 0) return;
-    vp.style.scrollSnapType = 'none';
-    vp.scrollLeft = CLONES * step;
-    setTimeout(function() { vp.style.scrollSnapType = 'x mandatory'; }, 50);
-  }
-  
-  setTimeout(setInitialPos, 100);
-  window.addEventListener('resize', function() { setTimeout(setInitialPos, 50); });
+    var N = itemsData.length;
+    var CLONES = clonesCount || 3;
 
-  next.addEventListener('click', function() {
-    var step = getStep();
-    if(step === 0) return;
-    var currentIndex = Math.round(vp.scrollLeft / step);
-    var target = track.children[currentIndex + 1];
-    if (target) vp.scrollTo({ left: target.offsetLeft, behavior: 'smooth' });
-  });
+    function make(item) {
+      var el = document.createElement('div');
+      el.className = viewportId === 'carViewport' ? 'car-item' : 'promo-car-item';
+      
+      if (viewportId === 'carViewport') {
+        el.innerHTML = '<div class="ph"><img src="'+item.src+'" width="300" height="400" alt="'+item.alt+'" loading="lazy" decoding="async" draggable="false"></div>';
+      } else {
+        el.innerHTML = item.html;
+      }
+      return el;
+    }
 
-  prev.addEventListener('click', function() {
-    var step = getStep();
-    if(step === 0) return;
-    var currentIndex = Math.round(vp.scrollLeft / step);
-    var target = track.children[currentIndex - 1];
-    if (target) vp.scrollTo({ left: target.offsetLeft, behavior: 'smooth' });
-  });
+    for (var i = N - CLONES; i < N; i++) track.appendChild(make(itemsData[i]));
+    for (var i = 0; i < N; i++) track.appendChild(make(itemsData[i]));
+    for (var i = 0; i < CLONES; i++) track.appendChild(make(itemsData[i]));
 
-  var scrollTimeout;
-  vp.addEventListener('scroll', function() {
-    clearTimeout(scrollTimeout);
-    scrollTimeout = setTimeout(function() {
+    function getStep() {
+      var firstChild = track.children[0];
+      return firstChild ? firstChild.getBoundingClientRect().width : 0;
+    }
+
+    function setInitialPos() {
       var step = getStep();
       if(step === 0) return;
-      var index = Math.round(vp.scrollLeft / step);
+      vp.style.scrollSnapType = 'none';
+      vp.scrollLeft = CLONES * step;
+      setTimeout(function() { vp.style.scrollSnapType = 'x mandatory'; }, 50);
+    }
+    
+    setTimeout(setInitialPos, 100);
+    window.addEventListener('resize', function() { setTimeout(setInitialPos, 50); });
 
-      if (index >= CLONES + N) {
-        vp.style.scrollSnapType = 'none';
-        vp.scrollLeft = track.children[index - N].offsetLeft;
-        setTimeout(function() { vp.style.scrollSnapType = 'x mandatory'; }, 50);
-      } else if (index < CLONES) {
-        vp.style.scrollSnapType = 'none';
-        vp.scrollLeft = track.children[index + N].offsetLeft;
-        setTimeout(function() { vp.style.scrollSnapType = 'x mandatory'; }, 50);
-      }
-    }, 150);
-  }, {passive: true});
+    next.addEventListener('click', function() {
+      var step = getStep();
+      if(step === 0) return;
+      var currentIndex = Math.round(vp.scrollLeft / step);
+      var target = track.children[currentIndex + 1];
+      if (target) vp.scrollTo({ left: target.offsetLeft, behavior: 'smooth' });
+    });
 
-  var touchStartX = 0, touchStartY = 0;
-  vp.addEventListener('touchstart', function(e) {
-    touchStartX = e.touches[0].clientX;
-    touchStartY = e.touches[0].clientY;
-  }, {passive: true});
+    prev.addEventListener('click', function() {
+      var step = getStep();
+      if(step === 0) return;
+      var currentIndex = Math.round(vp.scrollLeft / step);
+      var target = track.children[currentIndex - 1];
+      if (target) vp.scrollTo({ left: target.offsetLeft, behavior: 'smooth' });
+    });
 
-  vp.addEventListener('touchend', function(e) {
-    var diffX = Math.abs(e.changedTouches[0].clientX - touchStartX);
-    var diffY = Math.abs(e.changedTouches[0].clientY - touchStartY);
-    if (diffX < 10 && diffY < 10) {
-      var item = e.target.closest(viewportId === 'carViewport' ? '.car-item' : '.promo-car-item');
-      if (item && viewportId === 'carViewport') {
-        var img = item.querySelector('img');
-        if (img) {
-          document.getElementById('lightboxImg').src = img.src;
-          document.getElementById('lightbox').classList.add('active');
+    var scrollTimeout;
+    vp.addEventListener('scroll', function() {
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(function() {
+        var step = getStep();
+        if(step === 0) return;
+        var index = Math.round(vp.scrollLeft / step);
+
+        if (index >= CLONES + N) {
+          vp.style.scrollSnapType = 'none';
+          vp.scrollLeft = track.children[index - N].offsetLeft;
+          setTimeout(function() { vp.style.scrollSnapType = 'x mandatory'; }, 50);
+        } else if (index < CLONES) {
+          vp.style.scrollSnapType = 'none';
+          vp.scrollLeft = track.children[index + N].offsetLeft;
+          setTimeout(function() { vp.style.scrollSnapType = 'x mandatory'; }, 50);
+        }
+      }, 150);
+    }, {passive: true});
+
+    var touchStartX = 0, touchStartY = 0;
+    vp.addEventListener('touchstart', function(e) {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, {passive: true});
+
+    vp.addEventListener('touchend', function(e) {
+      var diffX = Math.abs(e.changedTouches[0].clientX - touchStartX);
+      var diffY = Math.abs(e.changedTouches[0].clientY - touchStartY);
+      if (diffX < 10 && diffY < 10) {
+        var item = e.target.closest(viewportId === 'carViewport' ? '.car-item' : '.promo-car-item');
+        if (item && viewportId === 'carViewport') {
+          var img = item.querySelector('img');
+          if (img) {
+            document.getElementById('lightboxImg').src = img.src;
+            document.getElementById('lightbox').classList.add('active');
+          }
         }
       }
-    }
-  }, {passive: true});
+    }, {passive: true});
 
-  var mouseMoved = false;
-  vp.addEventListener('mousedown', function() { mouseMoved = false; });
-  vp.addEventListener('mousemove', function() { mouseMoved = true; });
-  vp.addEventListener('mouseup', function(e) {
-    if (!mouseMoved && viewportId === 'carViewport') {
-      var item = e.target.closest('.car-item');
-      if (item) {
-        var img = item.querySelector('img');
-        if (img) {
-          document.getElementById('lightboxImg').src = img.src;
-          document.getElementById('lightbox').classList.add('active');
+    var mouseMoved = false;
+    vp.addEventListener('mousedown', function() { mouseMoved = false; });
+    vp.addEventListener('mousemove', function() { mouseMoved = true; });
+    vp.addEventListener('mouseup', function(e) {
+      if (!mouseMoved && viewportId === 'carViewport') {
+        var item = e.target.closest('.car-item');
+        if (item) {
+          var img = item.querySelector('img');
+          if (img) {
+            document.getElementById('lightboxImg').src = img.src;
+            document.getElementById('lightbox').classList.add('active');
+          }
         }
       }
-    }
-  });
-}
+    });
+  }
 
-// КАЛЬКУЛЯТОР РАССТОЯНИЙ
-var routes = {
-  perovo: {t:"≈ 9 минут", r:"От Перово до маникюра: 2 станции на метро (6 мин) + 2–3 минуты пешком от выхода 7.", v:"Ближе, чем до салона у дома 💅"},
-  shosse: {t:"≈ 6 минут", r:"От Шоссе Энтузиастов: 1 станция (3 мин) + 2–3 минуты пешком.", v:"Одна остановка — и вы у Раисы"},
-  ilicha: {t:"≈ 7 минут", r:"От Площади Ильича / Римской: 1 станция (4 мин) + 2–3 минуты пешком.", v:"Соседняя станция — считайте, у дома"},
-  taganskaya: {t:"≈ 12 минут", r:"От Таганской: короткая пересадка на Марксистскую, 9 минут в пути + 2–3 минуты пешком.", v:"Из центра — быстрее, чем кажется"},
-  novogireevo: {t:"≈ 12 минут", r:"От Новогиреево: 3 станции без пересадок (9 мин) + 2–3 минуты пешком.", v:"Без единой пересадки 🚇"},
-  tretyakovka: {t:"≈ 14 минут", r:"От Третьяковской: 11 минут на метро + 2–3 минуты пешком от выхода 7.", v:"Центр в 14 минутах от вашего маникюра"},
-  novokosino: {t:"≈ 16 минут", r:"От Новокосино: 4 станции без пересадок (13 мин) + 2–3 минуты пешком.", v:"Вся жёлтая ветка — ваша"},
-  lefortovo: {t:"≈ 10 минут", r:"От Лефортово (БКЛ): 2 станции по БКЛ до Авиамоторной + 2–3 минуты пешком.", v:"Две станции по БКЛ — и вы на месте"},
-  nizhegorodskaya: {t:"≈ 7 минут", r:"От Нижегородской (метро / БКЛ): 1 перегон + 2–3 минуты пешком.", v:"Совсем рядом"},
-  dubrovka: {t:"≈ 15 минут", r:"От Дубровки (метро): с пересадкой на БКЛ/МЦК или наземным транспортом ~15 минут.", v:"Быстрый маршрут"},
-  baumanskaya: {t:"≈ 20 минут", r:"От Бауманской: ~20 минут на метро/трамвае.", v:"Удобно из центра"},
-  proletarskaya: {t:"≈ 15 минут", r:"От Пролетарской: ~15 минут с пересадкой.", v:"Отличный вариант"},
-  yuv: {t:"≈ 12 минут", r:"От Юго-Восточной / Рязанского проспекта: ~12 минут.", v:"Рядом с домом"},
-  kosino: {t:"≈ 21 минута", r:"От Косино / Выхино / Жулебино: без пересадок по жёлтой ветке ~21 мин.", v:"Прямая ветка"},
-  nekrasovka: {t:"≈ 29 минут", r:"От Некрасовки: по розовой ветке и БКЛ ~29 минут.", v:"Дальше, но комфортно"},
-  mcd_nizhegorodskaya: {t:"≈ 9 минут", r:"От Нижегородской (МЦД): ~9 минут.", v:"Быстрый МЦД"},
-  mcdperovo: {t:"≈ 9 минут", r:"От Перово (МЦД): ~9 минут.", v:"Удобный поезд"},
-  lyubertsy: {t:"≈ 15–20 минут", r:"От Люберец на МЦД-3 без пересадок до платформы Авиамоторная ~15–20 минут.", v:"Без пересадок"},
-  tomilino: {t:"≈ 22 минуты", r:"От Томилино / Красково на МЦД ~22 минуты.", v:"Прямой поезд"},
-  malahovka: {t:"≈ 30 минут", r:"От Малаховки / Удельной / Быково на МЦД ~30 минут.", v:"Комфортная поездка"},
-  ramenskoe: {t:"≈ 40–48 минут", r:"От Раменского / Кратово на МЦД ~40–48 минут.", v:"Можно с комфортом"},
-  reutov: {t:"≈ 25 минут", r:"От Реутова через новый вокзал Серп и Молот ~25 минут.", v:"Удобный маршрут"},
-  balashiha: {t:"≈ 40 минут", r:"От Балашихи / Железнодорожного через Серп и Молот ~40 минут.", v:"Поезд + метро"},
-  dubrovka_mcc: {t:"≈ 15 минут", r:"От Дубровки (МЦК): 1 остановка + переход ~15 минут.", v:"Отличная связь"},
-  ugreshskaya: {t:"≈ 18 минут", r:"От Угрешской (МЦК): ~18 минут.", v:"Комфортно"},
-  novokhokhlovskaya: {t:"≈ 14 минут", r:"От Новохохловской (МЦК): ~14 минут.", v:"Быстро"},
-  andronovka: {t:"≈ 9 минут", r:"От Андроновки (МЦК / D3): ~9 минут.", v:"Совсем близко"},
-  izmaylovo: {t:"≈ 15 минут", r:"От Измайлово / Соколиной Горы: ~15 минут.", v:"Удобно"},
-  ivanovskoe: {t:"≈ 12 минут", r:"От Ивановского / Южного Измайлово: ~12 минут.", v:"Рядом"},
-  auto: {t:"≈ 10 минут", r:"На авто по шоссе Энтузиастов: ~10 минут, парковка рядом от 80 ₽/час.", v:"Удобная парковка"}
-};
+  // 1. Карусель портфолио
+  var portfolioData = [];
+  for (var f = 1; f <= 10; f++) {
+    portfolioData.push({ src: f + '-foto.jpeg', alt: 'Маникюр Grace Nail — работа ' + f });
+  }
+  initInfiniteCarousel('carViewport', 'carTrack', 'carPrev', 'carNext', portfolioData, 3);
 
-var fromSelect = document.getElementById('from');
-if (fromSelect) {
-  fromSelect.addEventListener('change', function() {
-    var val = this.value;
+  // 2. Карусель акций (ТВОЙ ОРИГИНАЛЬНЫЙ КОД)
+  var promoData = [
+    { html: `
+        <div class="promo-card">
+          <span class="promo-badge">-15%</span>
+          <h3>Хватит! Я на море! 🌊</h3>
+          <p>Собираетесь в отпуск? Получите скидку на красоту.</p>
+          <button class="promo-btn-details" onclick="toggleReadMore(this, 'promo-term-1')">Подробнее <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></button>
+          <div class="promo-terms-hidden" id="promo-term-1">
+            * Действует на комплексы «Маникюр + покрытие» и «Педикюр + покрытие», а также за 14 дней до даты тура, указанной в путёвке, либо до даты, указанной в билете. <b>Важно:</b> предупредить мастера об отпуске строго при записи (уведомление во время визита не учитывается); <b>запись должна быть подтверждена мастером</b>. <b>Подтверждение:</b> показать мастеру путёвку или билеты.
+          </div>
+          <a class="promo-btn" href="https://mst.link/moshchenko_raisa1" target="_blank" rel="noopener">Лететь на море🌴</a>
+        </div>
+    `},
+    { html: `
+        <div class="promo-card">
+          <span class="promo-badge">-15%</span>
+          <h3>Отзыв = Скидка ⭐️</h3>
+          <p>Поделитесь красотой! Оставьте отзыв и получите скидку.</p>
+          <button class="promo-btn-details" onclick="toggleReadMore(this, 'promo-term-2')">Подробнее <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></button>
+          <div class="promo-terms-hidden" id="promo-term-2">
+            * Действует для новых клиентов при чеке <b>от 2900 ₽</b>; скидка <b>15%</b> на следующий визит; отзыв с прикреплённым фото маникюра на Яндекс Картах, Авито и 2ГИС. <b>Важно:</b> скидка подтверждается мастером строго при записи на следующий визит до его начала; <b>запись должна быть подтверждена мастером</b>. <b>Подтверждение:</b> прислать скриншоты отзывов в WhatsApp или Telegram.
+          </div>
+          <a class="promo-btn" href="https://mst.link/moshchenko_raisa1" target="_blank" rel="noopener">Получить скидку⭐</a>
+        </div>
+    `},
+    { html: `
+        <div class="promo-card">
+          <span class="promo-badge">-10%</span>
+          <h3>Приведи подругу 👯‍♀️</h3>
+          <p>Красота любит компанию! Подарите подарок подруге на качественный маникюр и педикюр и получите выгоду себе.</p>
+          <button class="promo-btn-details" onclick="toggleReadMore(this, 'promo-term-3')">Подробнее <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></button>
+          <div class="promo-terms-hidden" id="promo-term-3">
+            * Действует при чеке от 2900 ₽. Подруге — скидка 10% на первый визит при указании имени и телефона рекомендателя строго при записи. Рекомендателю — однократная скидка на один следующий визит: 5% за первого приведённого клиента, 10% за второго и каждого последующего (после использования скидки следующий сеанс оплачивается по полной стоимости). <b>Важно:</b> если рекомендатель назван только во время визита, скидка не действует; рекомендатель должен напомнить о рекомендации при записи на следующий сеанс (напоминание во время визита не учитывается); <b>запись должна быть подтверждена мастером</b>. <b>Подтверждение:</b> имя и телефон рекомендателя указываются при записи.
+          </div>
+          <a class="promo-btn" href="https://mst.link/moshchenko_raisa1" target="_blank" rel="noopener">Подарок подруге💅</a>
+        </div>
+    `},
+    { html: `
+        <div class="promo-card">
+          <span class="promo-badge">-15%</span>
+          <h3>Моя прелесть 💍</h3>
+          <p>Готовитесь к свадьбе? Идеальный маникюр и педикюр для вашего главного дня.</p>
+          <button class="promo-btn-details" onclick="toggleReadMore(this, 'promo-term-4')">Подробнее <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></button>
+          <div class="promo-terms-hidden" id="promo-term-4">
+            * Действует за 14 дней до даты свадьбы. <b>Важно:</b> уведомить мастера о свадьбе строго при записи (уведомление во время визита не учитывается); <b>запись должна быть подтверждена мастером</b>. <b>Подтверждение:</b> показать бронирование даты регистрации брака в Госуслугах.
+          </div>
+          <a class="promo-btn" href="https://mst.link/moshchenko_raisa1" target="_blank" rel="noopener">Готовиться к свадьбе💍</a>
+        </div>
+    `},
+    { html: `
+        <div class="promo-card">
+          <span class="promo-badge">-10%</span>
+          <h3>У меня ДР! 🎂</h3>
+          <p>День рождения бывает раз в году! И Мы готовы к поздравлениям! Приходите к нам и получите подарок в этот праздник.</p>
+          <button class="promo-btn-details" onclick="toggleReadMore(this, 'promo-term-5')">Подробнее <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></button>
+          <div class="promo-terms-hidden" id="promo-term-5">
+            * Действует на услуги стоимостью от 2900 ₽; период — 10 дней до дня рождения и 5 дней после; скидка применяется один раз в год. <b>Важно:</b> уведомить мастера о дне рождения строго при записи (уведомление во время визита не учитывается); <b>запись должна быть подтверждена мастером</b>. <b>Подтверждение:</b> предъявить паспорт.
+          </div>
+          <a class="promo-btn" href="https://mst.link/moshchenko_raisa1" target="_blank" rel="noopener">Отметить ДР 🎂</a>
+        </div>
+    `}
+  ];
+  initInfiniteCarousel('promoViewport', 'promoTrack', 'promoPrev', 'promoNext', promoData, 3);
+
+  // Калькулятор расстояний
+  var routes = {
+    perovo:{t:"≈ 9 минут",r:"От Перово до маникюра: 2 станции на метро (6 мин) + 2–3 минуты пешком от выхода 7.",v:"Ближе, чем до салона у дома 💅",m:9},
+    shosse:{t:"≈ 6 минут",r:"От Шоссе Энтузиастов: 1 станция (3 мин) + 2–3 минуты пешком.",v:"Одна остановка — и вы у Раисы",m:6},
+    ilicha:{t:"≈ 7 минут",r:"От Площади Ильича / Римской: 1 станция (4 мин) + 2–3 минуты пешком.",v:"Соседняя станция — считайте, у дома",m:7},
+    taganskaya:{t:"≈ 12 минут",r:"От Таганской: короткая пересадка на Марксистскую, 9 минут в пути + 2–3 минуты пешком.",v:"Из центра — быстрее, чем кажется",m:12},
+    novogireevo:{t:"≈ 12 минут",r:"От Новогиреево: 3 станции без пересадок (9 мин) + 2–3 минуты пешком.",v:"Без единой пересадки 🚇",m:12},
+    tretyakovka:{t:"≈ 14 минут",r:"От Третьяковской: 11 минут на метро + 2–3 минуты пешком от выхода 7.",v:"Центр в 14 минутах от вашего маникюра",m:14},
+    novokosino:{t:"≈ 16 минут",r:"От Новокосино: 4 станции без пересадок (13 мин) + 2–3 минуты пешком.",v:"Вся жёлтая ветка — ваша",m:16},
+    lefortovo:{t:"≈ 10 минут",r:"От Лефортово (БКЛ): 2 станции по БКЛ до Авиамоторной + 2–3 минуты пешком.",v:"Две станции по БКЛ — и вы на месте",m:10},
+    nizhegorodskaya:{t:"≈ 7 минут",r:"От Нижегородской (метро / БКЛ): 1 перегон + 2–3 минуты пешком.",v:"Совсем рядом",m:7},
+    dubrovka:{t:"≈ 15 минут",r:"От Дубровки (метро): с пересадкой на БКЛ/МЦК или наземным транспортом ~15 минут.",v:"Быстрый маршрут",m:15},
+    baumanskaya:{t:"≈ 20 минут",r:"От Бауманской: ~20 минут на метро/трамвае.",v:"Удобно из центра",m:20},
+    proletarskaya:{t:"≈ 15 минут",r:"От Пролетарской: ~15 минут с пересадкой.",v:"Отличный вариант",m:15},
+    yuv:{t:"≈ 12 минут",r:"От Юго-Восточной / Рязанского проспекта: ~12 минут.",v:"Рядом с домом",m:12},
+    kosino:{t:"≈ 21 минута",r:"От Косино / Выхино / Жулебино: без пересадок по жёлтой ветке ~21 мин.",v:"Прямая ветка",m:21},
+    nekrasovka:{t:"≈ 29 минут",r:"От Некрасовки: по розовой ветке и БКЛ ~29 минут.",v:"Дальше, но комфортно",m:29},
+    mcd_nizhegorodskaya:{t:"≈ 9 минут",r:"От Нижегородской (МЦД): ~9 минут.",v:"Быстрый МЦД",m:9},
+    mcdperovo:{t:"≈ 9 минут",r:"От Перово (МЦД): ~9 минут.",v:"Удобный поезд",m:9},
+    lyubertsy:{t:"≈ 15–20 минут",r:"От Люберец на МЦД-3 без пересадок до платформы Авиамоторная ~15–20 минут.",v:"Без пересадок",m:18},
+    tomilino:{t:"≈ 22 минуты",r:"От Томилино / Красково на МЦД ~22 минуты.",v:"Прямой поезд",m:22},
+    malahovka:{t:"≈ 30 минут",r:"От Малаховки / Удельной / Быково на МЦД ~30 минут.",v:"Комфортная поездка",m:30},
+    ramenskoe:{t:"≈ 40–48 минут",r:"От Раменского / Кратово на МЦД ~40–48 минут.",v:"Можно с комфортом",m:44},
+    reutov:{t:"≈ 25 минут",r:"От Реутова через новый вокзал Серп и Молот ~25 минут.",v:"Удобный маршрут",m:25},
+    balashiha:{t:"≈ 40 минут",r:"От Балашихи / Железнодорожного через Серп и Молот ~40 минут.",v:"Поезд + метро",m:40},
+    dubrovka_mcc:{t:"≈ 15 минут",r:"От Дубровки (МЦК): 1 остановка + переход ~15 минут.",v:"Отличная связь",m:15},
+    ugreshskaya:{t:"≈ 18 минут",r:"От Угрешской (МЦК): ~18 минут.",v:"Комфортно",m:18},
+    novokhokhlovskaya:{t:"≈ 14 минут",r:"От Новохохловской (МЦК): ~14 минут.",v:"Быстро",m:14},
+    andronovka:{t:"≈ 9 минут",r:"От Андроновки (МЦК / D3): ~9 минут.",v:"Совсем близко",m:9},
+    izmaylovo:{t:"≈ 15 минут",r:"От Измайлово / Соколиной Горы: ~15 минут.",v:"Удобно",m:15},
+    ivanovskoe:{t:"≈ 12 минут",r:"От Ивановского / Южного Измайлово: ~12 минут.",v:"Рядом",m:12},
+    auto:{t:"≈ 10 минут",r:"На авто по шоссе Энтузиастов: ~10 минут, парковка рядом от 80 ₽/час.",v:"Удобная парковка",m:10}
+  };
+
+  function calc(val){
     var res = document.getElementById('result');
-    if (!val || !routes[val]) {
-      res.classList.remove('show');
-      return;
-    }
+    if (!res) return;
     var r = routes[val];
+    if (!r) { res.classList.remove('show'); return; }
     document.getElementById('rtime').textContent = r.t;
     document.getElementById('rroute').textContent = r.r;
     document.getElementById('rverdict').textContent = r.v;
-    document.getElementById('rjoke').textContent = 'Ждём вас в Grace Nail 💅';
+    document.getElementById('rjoke').textContent = r.m <= 10 ? 'Быстрее, чем дойти до кофейни ☕' : 'Дорога того стоит ✨';
     res.classList.add('show');
-  });
-}
-
-// ПОРТФОЛИО
-var portfolioItems = [
-  {src:"1-foto.jpeg", alt:"Маникюр Grace Nail работа 1"},
-  {src:"2-foto.jpeg", alt:"Маникюр Grace Nail работа 2"},
-  {src:"3-foto.jpeg", alt:"Маникюр Grace Nail работа 3"},
-  {src:"4-foto.jpeg", alt:"Маникюр Grace Nail работа 4"},
-  {src:"5-foto.jpeg", alt:"Маникюр Grace Nail работа 5"},
-  {src:"6-foto.jpeg", alt:"Маникюр Grace Nail работа 6"},
-  {src:"7-foto.jpeg", alt:"Маникюр Grace Nail работа 7"},
-  {src:"8-foto.jpeg", alt:"Маникюр Grace Nail работа 8"},
-  {src:"9-foto.jpeg", alt:"Маникюр Grace Nail работа 9"},
-  {src:"10-foto.jpeg", alt:"Маникюр Grace Nail работа 10"}
-];
-initInfiniteCarousel('carViewport', 'carTrack', 'carPrev', 'carNext', portfolioItems, 3);
-
-// АКЦИИ
-var promos = [
-  {
-    html: '<div class="promo-card"><div class="promo-badge">−15%</div><h3>Скидка 15% на первый визит</h3><p>Для новых клиентов — скидка на любой комплекс с покрытием.</p><button class="promo-btn-details" onclick="toggleReadMore(this)">Условия <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></button><div class="promo-terms-hidden"><b>Условия:</b> действует при первом посещении, предварительной записи и упоминании акции.</div><a class="promo-btn" href="https://wa.me/79782463262?text=Здравствуйте!%20Хочу%20записаться%20по%20акции%20скидка%2015%25" target="_blank">Записаться</a></div>'
-  },
-  {
-    html: '<div class="promo-card"><div class="promo-badge">ТОП</div><h3>Комплекс: маникюр + педикюр</h3><p>Сделайте сразу два визита в одном — выгоднее по времени и цене.</p><button class="promo-btn-details" onclick="toggleReadMore(this)">Условия <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></button><div class="promo-terms-hidden"><b>Условия:</b> запись заранее, уточняйте свободные окна у мастера.</div><a class="promo-btn" href="https://wa.me/79782463262?text=Здравствуйте!%20Интересует%20комплекс%20маникюр%20%2B%20педикюр" target="_blank">Записаться</a></div>'
-  },
-  {
-    html: '<div class="promo-card"><div class="promo-badge">+10%</div><h3>Приведи подругу</h3><p>Приходите вместе — обеим приятный бонус на следующий визит.</p><button class="promo-btn-details" onclick="toggleReadMore(this)">Условия <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></button><div class="promo-terms-hidden"><b>Условия:</b> подруга должна быть новым клиентом, сообщите при записи.</div><a class="promo-btn" href="https://wa.me/79782463262?text=Здравствуйте!%20Хочу%20записаться%20по%20акции%20Приведи%20подругу" target="_blank">Записаться</a></div>'
   }
-];
-initInfiniteCarousel('promoViewport', 'promoTrack', 'promoPrev', 'promoNext', promos, 1);
 
-// ЛАЙТБОКС
-var lightbox = document.getElementById('lightbox');
-var lightboxClose = document.getElementById('lightboxClose');
-if (lightbox && lightboxClose) {
-  lightboxClose.addEventListener('click', function(){ lightbox.classList.remove('active'); });
-  lightbox.addEventListener('click', function(e){ if (e.target === lightbox) lightbox.classList.remove('active'); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && lightbox.classList.contains('active')) lightbox.classList.remove('active'); });
-}
+  // 3. Калькулятор
+  var sel = document.getElementById('from');
+  if (sel) {
+    sel.addEventListener('change', function(){ calc(this.value); });
+    sel.addEventListener('input', function(){ calc(this.value); });
+    sel.addEventListener('blur', function(){ calc(this.value); });
+  }
 
-// МОДАЛЬНОЕ ОКНО "СЧАСТЛИВОЕ ПИСЬМО"
-var openLucky = document.getElementById('openLuckyModal');
-var luckyModal = document.getElementById('luckyModal');
-var closeLucky = document.getElementById('closeLuckyModal');
-if (openLucky && luckyModal && closeLucky) {
-  openLucky.addEventListener('click', function(){ luckyModal.classList.add('active'); });
-  closeLucky.addEventListener('click', function(){ luckyModal.classList.remove('active'); });
-  luckyModal.addEventListener('click', function(e){ if (e.target === luckyModal) luckyModal.classList.remove('active'); });
-}
+  // 4. Появление блоков при прокрутке
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold: .12});
+    for (var i = 0; i < els.length; i++) io.observe(els[i]);
+  } else {
+    for (var j = 0; j < els.length; j++) els[j].classList.add('in');
+  }
 
-var luckyForm = document.getElementById('luckyForm');
-if (luckyForm) {
-  luckyForm.addEventListener('submit', function(e) {
-    e.preventDefault();
-    var name = document.getElementById('luckyName').value;
-    var service = document.getElementById('luckyService').value;
-    var time = document.getElementById('luckyTime').value;
-    var comment = document.getElementById('luckyComment').value;
-    var text = 'Здравствуйте! Это «Счастливое письмо» для Раисы.%0A' +
-               'Имя: ' + encodeURIComponent(name) + '%0A' +
-               'Услуга: ' + encodeURIComponent(service) + '%0A' +
-               'Желаемое время: ' + encodeURIComponent(time) +
-               (comment ? '%0AКомментарий: ' + encodeURIComponent(comment) : '');
-    window.open('https://wa.me/79782463262?text=' + text, '_blank');
-    luckyModal.classList.remove('active');
-    luckyForm.reset();
-  });
-}
+  // 5. Лайтбокс закрытие
+  var lb = document.getElementById('lightbox');
+  if (lb) {
+    document.getElementById('lightboxClose').addEventListener('click', function(){ lb.classList.remove('active'); });
+    lb.addEventListener('click', function(e){ if (e.target === lb) lb.classList.remove('active'); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') lb.classList.remove('active'); });
+  }
 
-// АНИМАЦИЯ ПОЯВЛЕНИЯ .reveal
-var reveals = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window) {
-  var observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        observer.unobserve(entry.target);
+  // 6. Модальное окно "Счастливое письмо"
+  var modal = document.getElementById('luckyModal');
+  var btnOpen = document.getElementById('openLuckyModal');
+  var btnClose = document.getElementById('closeLuckyModal');
+  var form = document.getElementById('luckyForm');
+
+  if (btnOpen && modal && btnClose) {
+    btnOpen.addEventListener('click', function() {
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+    btnClose.addEventListener('click', function() {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
       }
     });
-  }, { threshold: 0.08 });
-  reveals.forEach(function(el) { observer.observe(el); });
-} else {
-  reveals.forEach(function(el) { el.classList.add('in'); });
-}
-
-// ПОЗИЦИОНИРОВАНИЕ БАННЕРА COOKIE И ПЛАШКИ ПОЛИТИКИ НАД ЛИПКОЙ ПАНЕЛЬЮ
-function positionFixedElements() {
-  var sticky = document.querySelector('.sticky');
-  var banner = document.getElementById('cookie-notification');
-  var pill = document.getElementById('privacyPill');
-  if (!sticky) return;
-  var h = sticky.offsetHeight;
-
-  var bannerVisible = banner && banner.style.display === 'flex' && banner.offsetHeight > 0;
-  if (banner) {
-    banner.style.bottom = (h + 10) + 'px';
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.classList.contains('active')) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
   }
-  if (pill) {
-    if (bannerVisible) {
-      pill.style.bottom = (h + banner.offsetHeight + 20) + 'px';
-    } else {
-      pill.style.bottom = (h + 10) + 'px';
-    }
-  }
-}
+  if (form) {
+       form.addEventListener('submit', function(e) {
+      e.preventDefault();
 
-document.addEventListener('DOMContentLoaded', function() {
+      var name = (document.getElementById('luckyName').value || '').trim();
+      var service = (document.getElementById('luckyService').value || '').trim();
+      var time = (document.getElementById('luckyTime').value || '').trim();
+      var comment = (document.getElementById('luckyComment').value || '').trim();
+
+      var text = '✉️ Счастливое письмо!\n\n'
+        + 'Имя: ' + name + '\n'
+        + 'Услуга: ' + service + '\n'
+        + 'Дата и время: ' + time
+        + (comment ? '\nКомментарий: ' + comment : '');
+
+      var encoded = encodeURIComponent(text);
+      var phone = '79782463262';
+
+      // Копируем текст в буфер как запасной вариант
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function(){});
+      }
+
+      var ua = navigator.userAgent;
+      var isAndroid = /Android/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+      var url;
+      if (isAndroid) {
+        url = 'intent://send?phone=' + phone + '&text=' + encoded +
+              '#Intent;scheme=whatsapp;package=com.whatsapp;end';
+      } else if (isIOS) {
+        url = 'whatsapp://send?phone=' + phone + '&text=' + encoded;
+      } else {
+        url = 'https://wa.me/' + phone + '?text=' + encoded;
+      }
+
+      window.location.href = url;
+
+      if (modal) modal.classList.remove('active');
+      document.body.style.overflow = '';
+      form.reset();
+    });
+  }
+
+  // 7. Cookie-баннер над липкой панелью
   var cookieBanner = document.getElementById('cookie-notification');
   var acceptBtn = document.getElementById('cookie-accept');
-
-  if (!localStorage.getItem('cookieConsent')) {
-    cookieBanner.style.display = 'flex';
+  function positionCookieBanner() {
+    var sticky = document.querySelector('.sticky');
+    if (!sticky || !cookieBanner) return;
+    cookieBanner.style.bottom = (sticky.offsetHeight + 10) + 'px';
   }
-
-  positionFixedElements();
-  window.addEventListener('resize', positionFixedElements);
-  window.addEventListener('load', positionFixedElements);
-
+  if (!localStorage.getItem('cookieConsent') && cookieBanner) {
+    cookieBanner.style.display = 'flex';
+    positionCookieBanner();
+  }
+  window.addEventListener('resize', positionCookieBanner);
+  window.addEventListener('load', positionCookieBanner);
   if (acceptBtn) {
     acceptBtn.addEventListener('click', function() {
       localStorage.setItem('cookieConsent', 'true');
       cookieBanner.style.display = 'none';
-      positionFixedElements();
     });
   }
 });
